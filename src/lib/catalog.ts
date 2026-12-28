@@ -29,14 +29,14 @@ export const categorySeed = [
   {
     slug: "banho",
     name: "Banho",
-    tagline: "Felpudos de algodão pima que secam rápido",
+    tagline: "Felpudos de algodão que secam rápido",
     imageUrl: photo(4210372),
     sortOrder: 2,
   },
   {
     slug: "mesa",
     name: "Mesa",
-    tagline: "Tecidos e cerâmica para a mesa do dia a dia",
+    tagline: "Tecidos e peças para a mesa do dia a dia",
     imageUrl: photo(9850124),
     sortOrder: 3,
   },

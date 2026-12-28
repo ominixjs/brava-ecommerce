@@ -40,10 +40,9 @@ const topics = [
     id: "cuidados",
     title: "Cuidados com o tecido",
     items: [
-      "Linho e percal: água fria, ciclo delicado, sem alvejante.",
-      "Toalhas: evite amaciante — ele veda a fibra e reduz a absorção.",
-      "Cerâmica: lava-louças e micro-ondas, sem choque térmico brusco.",
-      "Madeira: lavar à mão e reaplicar óleo mineral a cada seis meses.",
+      "Algodão: água fria e ciclo delicado; nas toalhas, evite amaciante — ele veda a fibra e reduz a absorção.",
+      "Poliéster/microfibra: ciclo delicado, sem alvejante, e secagem à sombra para manter a maciez.",
+      "Linho: água fria, ciclo delicado, sem alvejante; o enrugado natural faz parte do tecido.",
     ],
   },
 ];

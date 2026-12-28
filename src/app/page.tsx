@@ -15,7 +15,7 @@ const highlights = [
   },
   {
     title: "Materiais que duram",
-    text: "Linho lavado, algodão pima e cerâmica de torno.",
+    text: "Algodão, poliéster/microfibra e linho.",
   },
 ];
 

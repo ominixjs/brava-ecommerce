@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s · Brava",
   },
   description:
-    "Peças para cama, mesa, banho e decoração em linho lavado, algodão pima e cerâmica artesanal. Frete grátis acima de R$ 299 e troca grátis em 30 dias.",
+    "Peças para cama, mesa, banho e decoração em algodão, poliéster/microfibra e linho. Frete grátis acima de R$ 299 e troca grátis em 30 dias.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

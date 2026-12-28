@@ -11,16 +11,16 @@ export const metadata: Metadata = {
 
 const materials = [
   {
-    title: "Linho lavado",
-    text: "Vem de tear na Europa e passa por lavagem industrial. Já sai macio e com o enrugado natural.",
+    title: "Algodão",
+    text: "Macio, respirável e altamente absorvente. É ideal para jogos de cama e toalhas, proporcionando conforto no contato com a pele e boa durabilidade no uso diário.",
   },
   {
-    title: "Algodão pima",
-    text: "Fibra longa, que perde menos pelinho na lavagem e mantém a toalha absorvente por anos.",
+    title: "Poliéster / Microfibra",
+    text: "Leve, resistente e de secagem rápida. Muito usado em edredons, almofadas e tapetes, oferece praticidade, fácil manutenção e ótimo custo-benefício.",
   },
   {
-    title: "Cerâmica de torno",
-    text: "Peças queimadas a 1.240 °C em ateliês do interior de Minas Gerais. Cada uma sai um pouco diferente.",
+    title: "Linho",
+    text: "Fresco, durável e naturalmente elegante. Perfeito para jogos de cama e peças decorativas, traz sofisticação e conforto em todas as estações.",
   },
 ];
 
