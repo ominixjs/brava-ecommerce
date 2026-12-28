@@ -29,7 +29,7 @@ export default function AboutPage() {
     <div className="shell py-12">
       <p className="eyebrow">Sobre</p>
       <h1 className="mt-4 max-w-2xl text-[clamp(2rem,4.6vw,3rem)] leading-[1.05]">
-        Menos peças, escolhidas com mais cuidado.
+        Conectando Qualidade, Variedade e Oportunidades do Brasil e do Mundo
       </h1>
 
       <div className="mt-10 grid gap-12 md:grid-cols-2 md:gap-16">
