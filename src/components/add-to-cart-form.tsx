@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { addToCart } from "@/lib/cart";
 import type { ColorOption } from "@/lib/catalog";
@@ -13,6 +14,7 @@ type AddToCartProduct = {
 };
 
 export function AddToCartForm({ product }: { product: AddToCartProduct }) {
+  const router = useRouter();
   const [state, setState] = useState<{ ok: boolean; message: string } | null>(null);
   const [color, setColor] = useState<string | null>(product.colors[0]?.name ?? null);
   const [size, setSize] = useState<string | null>(product.sizes[0] ?? null);
@@ -21,6 +23,15 @@ export function AddToCartForm({ product }: { product: AddToCartProduct }) {
   const onSubmit = (event: FormEvent) => {
     event.preventDefault();
     setState(addToCart(product.id, color, size, quantity));
+  };
+
+  const buyNow = () => {
+    const result = addToCart(product.id, color, size, quantity);
+    if (result.ok) {
+      router.push("/checkout");
+    } else {
+      setState(result);
+    }
   };
 
   return (
@@ -105,6 +116,15 @@ export function AddToCartForm({ product }: { product: AddToCartProduct }) {
           {product.stock > 0 ? "Adicionar à sacola" : "Sem estoque"}
         </button>
       </div>
+
+      <button
+        type="button"
+        onClick={buyNow}
+        className="btn btn-outline h-12 w-full"
+        disabled={product.stock <= 0}
+      >
+        Comprar agora
+      </button>
 
       {state ? (
         <div className="flex items-center justify-between gap-4 border-t border-line pt-4 text-sm">

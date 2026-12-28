@@ -1,11 +1,14 @@
 "use client";
 
 // Pedidos e newsletter salvos só neste navegador (site estático, sem banco).
-// Não há pagamento real nem envio de e-mail nesta versão.
+// Pagamento: ver src/lib/payments.ts (cartão em modo demonstração, Pix via
+// BR Code quando a chave estiver configurada). Sem envio de e-mail.
+import type { PaymentDetails } from "./payments";
 const ORDERS_KEY = "brava_orders_v1";
 const NEWSLETTER_KEY = "brava_newsletter_v1";
 
 export type StoredOrderItem = {
+  productId?: number;
   name: string;
   slug: string;
   imageUrl: string;
@@ -33,7 +36,10 @@ export type StoredOrder = {
   subtotalCents: number;
   shippingCents: number;
   totalCents: number;
+  /** aguardando_pagamento | pagamento_aprovado | em_analise | cancelado (legado: confirmado) */
   status: string;
+  /** Detalhes seguros do pagamento (bandeira/últimos 4/parcelas, vencimento). */
+  payment?: PaymentDetails;
   createdAt: string;
   items: StoredOrderItem[];
 };
@@ -59,6 +65,20 @@ export function saveOrder(order: StoredOrder) {
 
 export function getOrder(code: string): StoredOrder | null {
   return readOrders()[code] ?? null;
+}
+
+/** Atualiza status/pagamento de um pedido salvo e devolve a versão nova. */
+export function updateOrder(
+  code: string,
+  patch: Partial<Pick<StoredOrder, "status" | "payment">>,
+): StoredOrder | null {
+  const orders = readOrders();
+  const current = orders[code];
+  if (!current) return null;
+  const updated = { ...current, ...patch };
+  orders[code] = updated;
+  window.localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+  return updated;
 }
 
 export function generateOrderCode(): string {

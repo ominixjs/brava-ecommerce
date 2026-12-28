@@ -13,10 +13,10 @@ poucos botões, informação direta e tipografia serifada para títulos.
 | --- | --- |
 | Home | Hero editorial, 4 categorias, 8 produtos mais escolhidos, bloco de materiais |
 | Catálogo (`/produtos/`) | Filtro por categoria, busca por texto e ordenação (relevância, preço, novidades), no navegador |
-| Produto (`/produtos/[slug]/`) | Galeria clicável, cor, medida, quantidade, composição, cuidados e prazo |
+| Produto (`/produtos/[slug]/`) | Galeria clicável, cor, medida, quantidade, composição, cuidados e prazo; "Adicionar à sacola" e "Comprar agora" (vai direto ao checkout) |
 | Sacola (`/carrinho/`) | Quantidade, remoção, subtotal, frete estimado e aviso de frete grátis |
-| Checkout (`/checkout/`) | Dados, endereço, entrega (padrão/expressa), pagamento e observação |
-| Pedido (`/pedido/?code=BRV-XXXXXX`) | Confirmação com itens, endereço, frete e total |
+| Checkout (`/checkout/`) | Dados, endereço, entrega (padrão/expressa), pagamento (Pix, cartão parcelado ou boleto) e observação |
+| Pedido (`/pedido/?code=BRV-XXXXXX`) | Status, itens, endereço, frete, total, QR Code Pix, "Comprar novamente" e cancelamento enquanto aguarda pagamento |
 | Conteúdo | `/sobre/` e `/ajuda/` (frete, trocas, pagamento, cuidados) |
 | Newsletter | Formulário no rodapé |
 
@@ -35,9 +35,41 @@ Como o GitHub Pages só serve arquivos estáticos, não há servidor nem banco:
   (`brava_orders_v1`) e a confirmação abre em `/pedido/?code=BRV-XXXXXX`. O link só
   mostra o pedido naquele mesmo navegador.
 - **Newsletter** guarda o e-mail só no navegador (`brava_newsletter_v1`).
-- **Não há pagamento real nem envio de e-mail**: o checkout registra o método escolhido
-  (Pix, cartão ou boleto) no pedido local. Para vender de verdade, será preciso ligar
-  um gateway de pagamento e um servidor/banco depois.
+- **Sem envio de e-mail**: confirmações e status ficam só na página do pedido,
+  neste navegador.
+
+## Compra e pagamento
+
+Fluxo: produto → "Adicionar à sacola" ou "Comprar agora" → checkout → página do
+pedido com status. A camada de pagamento fica em `src/lib/payments.ts` e a
+configuração em `src/lib/payment-config.ts`.
+
+- **Pix**: ao confirmar, a página do pedido mostra QR Code e copia-e-cola
+  (payload EMV/BR Code com valor e código do pedido, validade de 30 minutos com
+  contagem) e o botão "Já fiz o pagamento", que muda o status para em
+  análise/separação. **Para ativar o Pix real**, preencha `pixKey`,
+  `receiverName` e `receiverCity` em `src/lib/payment-config.ts` com os dados
+  da conta que vai receber e faça push na `main`. Enquanto estiverem vazios, a
+  página do pedido avisa que a chave Pix ainda não foi configurada e nenhum QR
+  Code é gerado. A conferência do recebimento é manual (sem banco/servidor, o
+  site não confirma o Pix sozinho).
+- **Cartão de crédito**: número com máscara, validação (Luhn), bandeira
+  (Visa, Mastercard, Elo, Amex, Hipercard), validade, CVV e parcelas de 1 a 10x
+  sem juros sobre o total com frete. **Está em modo demonstração**
+  (`CARD_PAYMENT_MODE = "demo"` em `src/lib/payments.ts`): valida e simula a
+  aprovação, **sem cobrar nada** — a tela avisa isso. O pedido guarda só
+  bandeira, últimos 4 dígitos e parcelas; número completo e CVV nunca são
+  salvos.
+- **Boleto**: vencimento em 2 dias úteis e liberação até 2 dias úteis após a
+  confirmação do pagamento, como consta na página de Ajuda. Sem gateway, ainda
+  não há boleto com código de barras gerado.
+
+**O que falta para pagamento real no cartão/boleto:** contratar um gateway
+(ex.: Mercado Pago), criar a conta e as credenciais, e implementar a chamada
+dentro de `processCardPayment()` em `src/lib/payments.ts` (a assinatura já está
+pronta). Cobrança de verdade também pede um servidor/banco para confirmar o
+pagamento com segurança (webhook) e guardar os pedidos fora do navegador do
+cliente — decisão adiada por enquanto.
 
 ## Estrutura
 
@@ -47,7 +79,8 @@ src/
   components/     header, footer, logo, cards, galeria, sacola, checkout e pedido
   lib/            catalog.ts (categorias e produtos), data.ts (consultas no catálogo),
                   cart.ts (sacola local), orders.ts (pedido/newsletter locais),
-                  format.ts (preços e frete)
+                  payments.ts (cartão demo, payload Pix, boleto),
+                  payment-config.ts (chave Pix da loja), format.ts (preços e frete)
 .github/workflows/deploy.yml   build + deploy no GitHub Pages a cada push na main
 ```
 
