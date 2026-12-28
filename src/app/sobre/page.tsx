@@ -5,7 +5,8 @@ import { editorialImage } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "Sobre",
-  description: "A Brava vende poucas peças, testadas de verdade, para casa, mesa e banho.",
+  description:
+    "Acreditamos que qualidade, conforto e beleza devem estar ao alcance de todos.",
 };
 
 const materials = [
@@ -34,18 +35,30 @@ export default function AboutPage() {
       <div className="mt-10 grid gap-12 md:grid-cols-2 md:gap-16">
         <div className="space-y-5 text-stone">
           <p>
-            A Brava começou em 2021, depois de um apartamento pequeno e uma lista de compras
-            que não cabia nele. Faltava uma loja que vendesse o básico bem feito, sem
-            catálogo infinito.
+            Acreditamos que qualidade, conforto e beleza devem estar ao alcance de todos.
+            Nossa proposta é oferecer produtos nacionais e internacionais que se destacam
+            pelo cuidado nos detalhes, pela qualidade dos tecidos, pelo acabamento, pelas
+            estampas e pelas formas, sempre buscando unir bom gosto, funcionalidade e
+            preços acessíveis.
           </p>
           <p>
-            Trabalhamos com quatro categorias e poucas referências em cada uma. Antes de
-            entrar no site, cada peça passa por 20 lavagens e alguns meses de uso na casa de
-            quem trabalha aqui. O que encolhe, desfia ou perde cor não entra.
+            Queremos proporcionar aos brasileiros a oportunidade de conhecer e adquirir
+            produtos de diferentes regiões e países, apresentando novas opções, tendências
+            e estilos por meio de um catálogo cuidadosamente selecionado. Trabalhamos tanto
+            com produtos disponíveis no mercado nacional quanto com parceiros e
+            fornecedores internacionais, ampliando a variedade de opções e possibilitando
+            que determinados produtos sejam enviados diretamente do fornecedor até a casa
+            do cliente.
           </p>
           <p>
-            As cores são sempre neutras — cru, areia, cinza, terracota — para que o que você
-            comprar hoje combine com o que comprou ano passado.
+            Nosso compromisso é aproximar você de produtos diferenciados, com qualidade e
+            características que merecem ser conhecidas, sem que seja necessário pagar
+            preços elevados para ter acesso a eles.
+          </p>
+          <p>
+            Mais do que vender produtos, buscamos oferecer boas experiências, valorizando
+            cada detalhe e mostrando que é possível unir qualidade, conforto, variedade e
+            sofisticação a preços justos e acessíveis.
           </p>
         </div>
 
