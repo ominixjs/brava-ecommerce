@@ -33,6 +33,22 @@ function lerRascunho(): CatalogoJson | null {
 }
 
 const assinarNada = () => () => {};
+// Miniatura leve só para exibição no editor: as fotos do catálogo vêm em
+// 900x1200, mas na lista aparecem com poucos centímetros. Pedir a versão
+// pequena ao CDN evita baixar dezenas de fotos grandes no celular.
+// O endereço guardado no catalogo.json não muda.
+function miniatura(src: string, largura: number): string {
+  try {
+    const url = new URL(src);
+    if (url.hostname !== "images.pexels.com") return src;
+    url.searchParams.set("w", String(largura));
+    url.searchParams.set("h", String(Math.round((largura * 4) / 3)));
+    return url.toString();
+  } catch {
+    return src;
+  }
+}
+
 
 function slugUnico(base: string, existentes: Set<string>): string {
   let slug = base || "produto";
@@ -401,10 +417,11 @@ export function CatalogEditor() {
                   >
                     {item.imagem ? (
                       <img
-                        src={resolverImagem(item.imagem)}
+                        src={miniatura(resolverImagem(item.imagem), 144)}
                         alt=""
                         className="h-11 w-9 shrink-0 object-cover"
                         loading="lazy"
+                        decoding="async"
                       />
                     ) : (
                       <span className="grid h-11 w-9 shrink-0 place-items-center bg-sand text-[0.6rem] text-stone">
@@ -499,7 +516,7 @@ export function CatalogEditor() {
               </div>
               {categoria.imagem ? (
                 <img
-                  src={resolverImagem(categoria.imagem)}
+                  src={miniatura(resolverImagem(categoria.imagem), 384)}
                   alt={categoria.nome}
                   className="mt-5 h-28 w-24 object-cover"
                   loading="lazy"
@@ -814,7 +831,7 @@ function ProdutoForm({
           />
           {produto.imagem ? (
             <img
-              src={resolverImagem(produto.imagem)}
+              src={miniatura(resolverImagem(produto.imagem), 448)}
               alt={produto.nome}
               className="h-32 w-28 object-cover"
             />
@@ -842,7 +859,7 @@ function ProdutoForm({
               {produto.galeria.map((imagem) => (
                 <img
                   key={imagem}
-                  src={resolverImagem(imagem)}
+                  src={miniatura(resolverImagem(imagem), 256)}
                   alt=""
                   className="h-20 w-16 object-cover"
                   loading="lazy"
