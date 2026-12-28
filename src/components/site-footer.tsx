@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "./logo";
 import { NewsletterForm } from "./newsletter-form";
 
 const helpLinks = [
@@ -13,7 +14,7 @@ export function SiteFooter() {
     <footer className="mt-24 border-t border-line bg-shell">
       <div className="shell grid gap-12 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <p className="font-display text-2xl tracking-[0.2em]">BRAVA</p>
+          <Logo />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-stone">
             Tecidos de linho e algodão pima, cerâmica artesanal e peças de decoração para
             a casa do dia a dia. Desenho simples, materiais honestos.
