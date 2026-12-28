@@ -18,8 +18,8 @@ export function SiteFooter() {
         <div>
           <Logo />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-stone">
-            Tecidos de linho e algodão pima, cerâmica artesanal e peças de decoração para
-            a casa do dia a dia. Desenho simples, materiais honestos.
+            Qualidade e variedade em produtos nacionais e internacionais, com conforto,
+            estilo e preços que cabem no seu bolso.
           </p>
           <a
             href="https://www.instagram.com/bravacasaedecoracao/"
