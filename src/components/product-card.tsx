@@ -2,9 +2,11 @@ import Link from "next/link";
 import type { Product } from "@/lib/catalog";
 import { discountPercent, formatPrice } from "@/lib/format";
 import { Photo } from "./photo";
+import { badgeFor, ProductBadge } from "./product-badge";
 
 export function ProductCard({ product }: { product: Product }) {
   const off = discountPercent(product.priceCents, product.compareAtCents);
+  const badge = badgeFor(product);
 
   return (
     <Link href={`/produtos/${product.slug}`} className="group block">
@@ -14,6 +16,11 @@ export function ProductCard({ product }: { product: Product }) {
           alt={product.name}
           className="group-hover:scale-[1.04]"
         />
+        {badge ? (
+          <span className="absolute right-3 top-3">
+            <ProductBadge kind={badge} />
+          </span>
+        ) : null}
         {off ? (
           <span className="absolute left-3 top-3 bg-shell/90 px-2 py-1 text-[0.62rem] uppercase tracking-[0.16em] text-clay">
             −{off}%

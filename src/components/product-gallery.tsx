@@ -2,13 +2,16 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { Photo } from "./photo";
+import { ProductBadge, type ProductBadgeKind } from "./product-badge";
 
 export function ProductGallery({
   name,
   gallery,
+  badge,
 }: {
   name: string;
   gallery: string[];
+  badge?: ProductBadgeKind | null;
 }) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
@@ -27,7 +30,12 @@ export function ProductGallery({
 
   return (
     <div>
-      <div className="card-media">
+      <div className="card-media relative">
+        {badge ? (
+          <span className="absolute left-3 top-3 z-10">
+            <ProductBadge kind={badge} />
+          </span>
+        ) : null}
         <Photo
           src={gallery[activeIndex]}
           alt={`${name} — foto ${activeIndex + 1}`}

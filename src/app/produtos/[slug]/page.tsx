@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { AddToCartForm } from "@/components/add-to-cart-form";
 import { ProductGallery } from "@/components/product-gallery";
 import { ProductCard } from "@/components/product-card";
+import { badgeFor } from "@/components/product-badge";
 import { products } from "@/lib/catalog";
 import { getCategories, getProductBySlug, getRelatedProducts } from "@/lib/data";
 import { formatInstallments, formatPrice } from "@/lib/format";
@@ -49,7 +50,7 @@ export default async function ProductPage({ params }: PageProps) {
       </nav>
 
       <div className="mt-8 grid gap-10 md:grid-cols-2 md:gap-14">
-        <ProductGallery name={product.name} gallery={gallery} />
+        <ProductGallery name={product.name} gallery={gallery} badge={badgeFor(product)} />
 
         <div>
           <p className="eyebrow">{category?.name}</p>

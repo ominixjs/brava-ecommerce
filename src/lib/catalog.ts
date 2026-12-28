@@ -68,6 +68,7 @@ export type ProductSeed = {
   sizes: string[];
   stock: number;
   featured: boolean;
+  badge?: "novidade" | "quente";
   sortOrder: number;
 };
 
@@ -210,6 +211,7 @@ export const productSeed: ProductSeed[] = [
   },
   {
     slug: "kit-fronhas-percal",
+    badge: "novidade",
     name: "Kit 2 Fronhas Percal 400 Fios",
     categorySlug: "cama",
     summary: "Fronhas com abertura em envelope, que não deixam a almofada escapar.",
@@ -345,6 +347,7 @@ export const productSeed: ProductSeed[] = [
   },
   {
     slug: "organizador-de-banho",
+    badge: "novidade",
     name: "Organizador de Banheiro em Fibra",
     categorySlug: "banho",
     summary: "Cesto para toalhas usadas, com estrutura que fica em pé sozinho.",
@@ -480,6 +483,7 @@ export const productSeed: ProductSeed[] = [
   },
   {
     slug: "aparador-de-mesa-madeira",
+    badge: "novidade",
     name: "Aparador de Mesa em Madeira",
     categorySlug: "mesa",
     summary: "Tábua maciça de eucalipto com tratamento para alimento.",
@@ -596,6 +600,7 @@ export const productSeed: ProductSeed[] = [
   },
   {
     slug: "bandeja-ceramica-e-oito",
+    badge: "novidade",
     name: "Bandeja Cerâmica com Pés",
     categorySlug: "decoracao",
     summary: "Organiza velas, perfumes e o que costuma espalhar na bancada.",
