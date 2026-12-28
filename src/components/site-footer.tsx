@@ -1,0 +1,62 @@
+import Link from "next/link";
+import { NewsletterForm } from "./newsletter-form";
+
+const helpLinks = [
+  { href: "/ajuda#frete", label: "Frete e prazos" },
+  { href: "/ajuda#trocas", label: "Trocas e devoluções" },
+  { href: "/ajuda#pagamento", label: "Formas de pagamento" },
+  { href: "/ajuda#cuidados", label: "Cuidados com o tecido" },
+];
+
+export function SiteFooter() {
+  return (
+    <footer className="mt-24 border-t border-line bg-shell">
+      <div className="shell grid gap-12 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <p className="font-display text-2xl tracking-[0.2em]">BRAVA</p>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-stone">
+            Tecidos de linho e algodão pima, cerâmica artesanal e peças de decoração para
+            a casa do dia a dia. Desenho simples, materiais honestos.
+          </p>
+          <NewsletterForm />
+        </div>
+
+        <div>
+          <p className="eyebrow">Categorias</p>
+          <ul className="mt-4 space-y-2 text-sm">
+            {["cama", "banho", "mesa", "decoracao"].map((slug) => (
+              <li key={slug}>
+                <Link
+                  href={`/produtos?categoria=${slug}`}
+                  className="capitalize text-stone transition-colors hover:text-ink"
+                >
+                  {slug === "decoracao" ? "Decoração" : slug}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <p className="eyebrow">Ajuda</p>
+          <ul className="mt-4 space-y-2 text-sm">
+            {helpLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="text-stone transition-colors hover:text-ink">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-line">
+        <div className="shell flex flex-col gap-2 py-6 text-[0.75rem] text-stone md:flex-row md:items-center md:justify-between">
+          <p>© {new Date().getFullYear()} Brava Home · CNPJ 51.204.880/0001-17</p>
+          <p>Atendimento de segunda a sábado, das 9h às 18h · ola@bravahome.com.br</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
