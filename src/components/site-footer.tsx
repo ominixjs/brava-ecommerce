@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import iconeInstagram from "@/assets/icone-instagram.png";
 import { Logo } from "./logo";
 import { NewsletterForm } from "./newsletter-form";
 
@@ -19,6 +21,15 @@ export function SiteFooter() {
             Tecidos de linho e algodão pima, cerâmica artesanal e peças de decoração para
             a casa do dia a dia. Desenho simples, materiais honestos.
           </p>
+          <a
+            href="https://www.instagram.com/bravacasaedecoracao/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex items-center gap-2 text-sm text-stone transition-colors hover:text-ink"
+          >
+            <Image src={iconeInstagram} alt="" className="h-5 w-5" />
+            @bravacasaedecoracao
+          </a>
           <NewsletterForm />
         </div>
 

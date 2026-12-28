@@ -1,4 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
+import iconeInstagram from "@/assets/icone-instagram.png";
+import iconeSacola from "@/assets/icone-sacola.png";
 import { getCategories } from "@/lib/data";
 import { CartCount } from "./cart-count";
 import { Logo } from "./logo";
@@ -35,13 +38,26 @@ export function SiteHeader() {
           </Link>
         </nav>
 
-        <Link
-          href="/carrinho"
-          className="flex items-center gap-2 text-[0.8rem] uppercase tracking-[0.12em] text-ink transition-colors hover:text-clay"
-        >
-          Sacola
-          <CartCount />
-        </Link>
+        <div className="flex items-center gap-5">
+          <a
+            href="https://www.instagram.com/bravacasaedecoracao/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram da Brava: @bravacasaedecoracao"
+            className="transition-opacity hover:opacity-60"
+          >
+            <Image src={iconeInstagram} alt="" className="h-5 w-5" />
+          </a>
+          <Link
+            href="/carrinho"
+            aria-label="Sacola de compras"
+            className="flex items-center gap-2 text-[0.8rem] uppercase tracking-[0.12em] text-ink transition-colors hover:text-clay"
+          >
+            <Image src={iconeSacola} alt="" className="h-5 w-auto" />
+            <span className="hidden sm:inline">Sacola</span>
+            <CartCount />
+          </Link>
+        </div>
       </div>
 
       <nav className="shell flex gap-6 overflow-x-auto pb-3 md:hidden">
