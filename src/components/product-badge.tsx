@@ -2,10 +2,9 @@ import type { Product } from "@/lib/catalog";
 
 export type ProductBadgeKind = "novidade" | "quente";
 
-/** Selo do produto: novidade explícita no catálogo; quente = mais escolhidos. */
+/** Selo do produto: vem do campo "selo" do catalogo.json (fonte da verdade). */
 export function badgeFor(product: Product): ProductBadgeKind | null {
-  if (product.badge) return product.badge;
-  return product.featured ? "quente" : null;
+  return product.badge ?? null;
 }
 
 export function ProductBadge({ kind }: { kind: ProductBadgeKind }) {

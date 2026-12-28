@@ -66,7 +66,12 @@ export function SiteFooter() {
       <div className="border-t border-line">
         <div className="shell flex flex-col gap-2 py-6 text-[0.75rem] text-stone md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Brava Home · CNPJ 51.204.880/0001-17</p>
-          <p>Atendimento de segunda a sábado, das 9h às 18h · ola@bravahome.com.br</p>
+          <p>
+            Atendimento de segunda a sábado, das 9h às 18h · ola@bravahome.com.br ·{" "}
+            <Link href="/editor" className="underline decoration-line underline-offset-4 hover:text-ink">
+              Editor do catálogo
+            </Link>
+          </p>
         </div>
       </div>
     </footer>

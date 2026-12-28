@@ -1,3 +1,10 @@
+import catalogoJson from "../data/catalogo.json";
+import type { CatalogoJson } from "./catalogo-modelo";
+
+// Fonte única da loja: src/data/catalogo.json (modelo em catalogo-modelo.ts,
+// guia em src/data/README-catalogo.md, editor visual em /editor).
+const catalogo = catalogoJson as CatalogoJson;
+
 export type ColorOption = { name: string; hex: string };
 
 const photo = (id: number) =>
@@ -6,51 +13,29 @@ const photo = (id: number) =>
 const wide = (id: number) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1400&h=900`;
 
-const C = {
-  branco: { name: "Branco", hex: "#F6F3EE" },
-  cru: { name: "Cru", hex: "#EDE3D4" },
-  areia: { name: "Areia", hex: "#D9C6AE" },
-  caramelo: { name: "Caramelo", hex: "#C08A57" },
-  terracota: { name: "Terracota", hex: "#A8563A" },
-  cinza: { name: "Cinza", hex: "#B8B3AC" },
-  verde: { name: "Verde-oliva", hex: "#7A7E64" },
-  grafite: { name: "Grafite", hex: "#3C3A38" },
-  amber: { name: "Âmbar", hex: "#C98C4A" },
-} satisfies Record<string, ColorOption>;
-
-export const categorySeed = [
-  {
-    slug: "cama",
-    name: "Cama",
-    tagline: "Linho, percal e plumas para dormir melhor",
-    imageUrl: photo(19743612),
-    sortOrder: 1,
-  },
-  {
-    slug: "banho",
-    name: "Banho",
-    tagline: "Felpudos de algodão que secam rápido",
-    imageUrl: photo(4210372),
-    sortOrder: 2,
-  },
-  {
-    slug: "mesa",
-    name: "Mesa",
-    tagline: "Tecidos e peças para a mesa do dia a dia",
-    imageUrl: photo(9850124),
-    sortOrder: 3,
-  },
-  {
-    slug: "decoracao",
-    name: "Decoração",
-    tagline: "Peças discretas que organizam o ambiente",
-    imageUrl: photo(8217302),
-    sortOrder: 4,
-  },
-];
-
+// Fotos provisórias da home/Sobre (arquivos originais não vieram no ZIP).
 export const heroImage = wide(18084887);
 export const editorialImage = photo(15852132);
+
+/**
+ * Imagem do catálogo: URL https externa passa direto; caminho local
+ * ("/produtos/arquivo.jpg", arquivo em public/produtos/) ganha o basePath
+ * do GitHub Pages.
+ */
+export function resolverImagem(caminho: string): string {
+  if (caminho.startsWith("/") && !caminho.startsWith("/brava-ecommerce/")) {
+    return `/brava-ecommerce${caminho}`;
+  }
+  return caminho;
+}
+
+export type Category = {
+  slug: string;
+  name: string;
+  tagline: string;
+  imageUrl: string;
+  sortOrder: number;
+};
 
 export type ProductSeed = {
   slug: string;
@@ -72,561 +57,39 @@ export type ProductSeed = {
   sortOrder: number;
 };
 
-const beddingSizes = ["Solteiro", "Casal", "Queen", "King"];
-
-export const productSeed: ProductSeed[] = [
-  // ---------------- CAMA ----------------
-  {
-    slug: "jogo-de-lencol-linho-lavado",
-    name: "Jogo de Lençol Linho Lavado",
-    categorySlug: "cama",
-    summary: "4 peças em linho lavado 180 g/m², toque macio desde o primeiro uso.",
-    description:
-      "O lençol que dispensa ferro: o linho lavado já vem com o enrugado natural que caracteriza o tecido. Conjunto com lençol de elástico, lençol plano de topo e duas fronhas com acabamento de 8 cm. Fica mais macio a cada lavagem.",
-    material: "100% linho europeu lavado, 180 g/m²",
-    care: "Lavar à máquina em água fria, ciclo delicado. Secar na sombra.",
-    priceCents: 68900,
-    compareAtCents: 89900,
-    imageUrl: photo(19743612),
-    gallery: [photo(12553184), photo(5629140), photo(18084887)],
-    colors: [C.cru, C.areia, C.terracota],
-    sizes: beddingSizes,
-    stock: 24,
-    featured: true,
-    sortOrder: 1,
-  },
-  {
-    slug: "jogo-de-lencol-percal-400-fios",
-    name: "Jogo de Lençol Percal 400 Fios",
-    categorySlug: "cama",
-    summary: "Percal 400 fios de algodão egípcio, toque liso e fresco.",
-    description:
-      "Percal de fios longos que mantém a temperatura estável durante a noite. Acabamento com costura reta embutida e elástico reforçado que segura o colchão depois de dezenas de lavagens.",
-    material: "100% algodão egípcio, percal 400 fios",
-    care: "Lavar à máquina em até 40 °C. Não usar alvejante.",
-    priceCents: 49900,
-    compareAtCents: null,
-    imageUrl: photo(28536695),
-    gallery: [photo(14510648), photo(7303685)],
-    colors: [C.branco, C.cru, C.cinza],
-    sizes: beddingSizes,
-    stock: 40,
-    featured: false,
-    sortOrder: 2,
-  },
-  {
-    slug: "edredom-pluma-bamboo",
-    name: "Edredom Pluma Bamboo",
-    categorySlug: "cama",
-    summary: "Preenchimento leve de fibra de bambu, peso de cobertor de verão.",
-    description:
-      "Edredom com fibra de bambu oca, que circula o ar e evita acúmulo de umidade. Capa em microfibra com quilted em losangos largos. Indicado para quem transpira à noite.",
-    material: "Capa em microfibra, preenchimento em fibra de bambu 300 g/m²",
-    care: "Lavar à máquina em ciclo delicado, secar na sombra.",
-    priceCents: 89900,
-    compareAtCents: 104900,
-    imageUrl: photo(29100334),
-    gallery: [photo(12243565), photo(28536695)],
-    colors: [C.branco, C.areia],
-    sizes: beddingSizes,
-    stock: 18,
-    featured: true,
-    sortOrder: 3,
-  },
-  {
-    slug: "manta-fio-de-malha",
-    name: "Manta Fio de Malha Cru",
-    categorySlug: "cama",
-    summary: "Malha tubular de algodão, leve para o sofá e para o pé da cama.",
-    description:
-      "Tecida em fio de malha contínuo, sem emendas. Cai suavemente sobre o pé da cama e serve como manta de colo. Bordas acabadas à mão.",
-    material: "100% algodão em fio de malha",
-    care: "Lavar à mão ou ciclo delicado. Secar na horizontal.",
-    priceCents: 35900,
-    compareAtCents: null,
-    imageUrl: photo(5629140),
-    gallery: [photo(7303685), photo(12553184)],
-    colors: [C.cru, C.areia, C.terracota],
-    sizes: ["1,40 x 1,80 m", "1,80 x 2,30 m"],
-    stock: 30,
-    featured: true,
-    sortOrder: 4,
-  },
-  {
-    slug: "capa-de-almofada-linho-par",
-    name: "Capa de Almofada Linho (par)",
-    categorySlug: "cama",
-    summary: "Duas capas 40 x 40 cm com fechamento invisível.",
-    description:
-      "Par de capas em linho lavado com zíper embutido na base. Combine com o jogo de lençol ou use para quebrar a monotonia do branco.",
-    material: "100% linho lavado",
-    care: "Lavar à máquina em água fria. Passar em temperatura baixa.",
-    priceCents: 14900,
-    compareAtCents: null,
-    imageUrl: photo(18084887),
-    gallery: [photo(19743612), photo(7303685)],
-    colors: [C.cru, C.areia, C.verde, C.grafite],
-    sizes: ["40 x 40 cm", "45 x 45 cm"],
-    stock: 60,
-    featured: false,
-    sortOrder: 5,
-  },
-  {
-    slug: "colcha-chenille-areia",
-    name: "Colcha Chenille Areia",
-    categorySlug: "cama",
-    summary: "Trama em chenille aveludada com caimento reto.",
-    description:
-      "Colcha estruturada que veste a cama até o chão e dispensa capa de colchão. A trama chenille tem aparência de veludo e não desfia nas bordas.",
-    material: "Chenille em 72% algodão e 28% poliéster",
-    care: "Lavar em ciclo delicado com água fria. Não torcer.",
-    priceCents: 74900,
-    compareAtCents: 86900,
-    imageUrl: photo(12243565),
-    gallery: [photo(29100334), photo(14510648)],
-    colors: [C.areia, C.cinza, C.terracota],
-    sizes: ["Casal", "Queen", "King"],
-    stock: 14,
-    featured: false,
-    sortOrder: 6,
-  },
-  {
-    slug: "protetor-de-colchao-impermeavel",
-    name: "Protetor de Colchão Impermeável",
-    categorySlug: "cama",
-    summary: "Barreira silenciosa contra líquidos e ácaros.",
-    description:
-      "Membrana de TPU revestida com malha de algodão. Não faz barulho de plástico e não esquenta. Ajuste com saia de elástico até 40 cm de altura.",
-    material: "Face em malha de algodão, membrana TPU",
-    care: "Lavar à máquina em água fria. Não usar secadora.",
-    priceCents: 24900,
-    compareAtCents: null,
-    imageUrl: photo(14510648),
-    gallery: [photo(7303685), photo(28536695)],
-    colors: [C.branco],
-    sizes: ["Solteiro", "Casal", "Queen", "King"],
-    stock: 45,
-    featured: false,
-    sortOrder: 7,
-  },
-  {
-    slug: "kit-fronhas-percal",
-    badge: "novidade",
-    name: "Kit 2 Fronhas Percal 400 Fios",
-    categorySlug: "cama",
-    summary: "Fronhas com abertura em envelope, que não deixam a almofada escapar.",
-    description:
-      "O mesmo percal do jogo de lençol, vendido separado para quem gosta de trocar fronhas com frequência. Abertura em envelope evita o contato do zíper com o rosto.",
-    material: "100% algodão egípcio, percal 400 fios",
-    care: "Lavar à máquina em até 40 °C.",
-    priceCents: 11900,
-    compareAtCents: null,
-    imageUrl: photo(12553184),
-    gallery: [photo(19743612), photo(18084887)],
-    colors: [C.branco, C.cru, C.cinza],
-    sizes: ["30 x 40 cm", "50 x 70 cm"],
-    stock: 80,
-    featured: false,
-    sortOrder: 8,
-  },
-
-  // ---------------- BANHO ----------------
-  {
-    slug: "toalha-banho-felpudo-500",
-    name: "Toalha de Banho Felpudo 500 g/m²",
-    categorySlug: "banho",
-    summary: "Absorção alta com volume médio — seca em poucas horas.",
-    description:
-      "Felpudo de algodão pima com 500 g/m². O equilíbrio certo entre maciez e secagem rápida: pesa menos que as toalhas de hotel e absorve mais água por grama de tecido.",
-    material: "100% algodão pima, 500 g/m²",
-    care: "Lavar à máquina em até 40 °C. Evitar amaciante.",
-    priceCents: 12900,
-    compareAtCents: 15900,
-    imageUrl: photo(4210372),
-    gallery: [photo(4210376), photo(4210378)],
-    colors: [C.branco, C.areia, C.cinza, C.terracota],
-    sizes: ["70 x 140 cm"],
-    stock: 120,
-    featured: true,
-    sortOrder: 1,
-  },
-  {
-    slug: "toalha-rosto-pima",
-    name: "Toalha de Rosto Pima",
-    categorySlug: "banho",
-    summary: "30 x 30 cm, ideal para o lavabo e a pia do banheiro.",
-    description:
-      "Peça pequena com acabamento de borda dupla. Combine um conjunto de três cores neutras e troque a cada dois dias.",
-    material: "100% algodão pima, 500 g/m²",
-    care: "Lavar à máquina em água morna.",
-    priceCents: 5900,
-    compareAtCents: null,
-    imageUrl: photo(2672634),
-    gallery: [photo(15852132), photo(4210372)],
-    colors: [C.branco, C.cru, C.areia, C.cinza],
-    sizes: ["30 x 30 cm"],
-    stock: 200,
-    featured: false,
-    sortOrder: 2,
-  },
-  {
-    slug: "kit-tres-toalhas-pima",
-    name: "Kit 3 Toalhas Pima",
-    categorySlug: "banho",
-    summary: "Uma de banho, uma de rosto e uma meio-termo, na mesma cor.",
-    description:
-      "Kit para uma pessoa, com as três medidas usadas no dia a dia. Embalado em saco de algodão cru, pronto para presente.",
-    material: "100% algodão pima, 500 g/m²",
-    care: "Lavar à máquina em até 40 °C. Evitar amaciante.",
-    priceCents: 32900,
-    compareAtCents: 39900,
-    imageUrl: photo(4210378),
-    gallery: [photo(4210372), photo(15852132)],
-    colors: [C.branco, C.areia, C.cinza, C.verde],
-    sizes: ["Único"],
-    stock: 55,
-    featured: true,
-    sortOrder: 3,
-  },
-  {
-    slug: "roupao-pima-cru",
-    name: "Roupão Pima Cru",
-    categorySlug: "banho",
-    summary: "Modelagem reta com cinto da mesma cor e capuz baixo.",
-    description:
-      "Roupão em felpudo pima com gola em xale e capuz raso, que não marca depois de seco. Dois bolsos frontais com reforço interno.",
-    material: "100% algodão pima, 480 g/m²",
-    care: "Lavar em ciclo delicado. Secar na sombra.",
-    priceCents: 45900,
-    compareAtCents: null,
-    imageUrl: photo(4210317),
-    gallery: [photo(4210371), photo(7303899)],
-    colors: [C.cru, C.branco, C.grafite],
-    sizes: ["P", "M", "G", "GG"],
-    stock: 26,
-    featured: false,
-    sortOrder: 4,
-  },
-  {
-    slug: "tapete-banho-bambu",
-    name: "Tapete de Banho Bambu",
-    categorySlug: "banho",
-    summary: "Sai da caixa seco: o bambu não retém água no piso.",
-    description:
-      "Tecido plano de fibra de bambu com base antiderrapante. Seca em minutos e não cria cheiro de umidade em banheiros sem janela.",
-    material: "Fibra de bambu com base antiderrapante",
-    care: "Lavar à mão com sabão neutro. Secar na horizontal.",
-    priceCents: 18900,
-    compareAtCents: null,
-    imageUrl: photo(4210371),
-    gallery: [photo(4210374), photo(7303899)],
-    colors: [C.cru, C.caramelo, C.grafite],
-    sizes: ["60 x 90 cm", "80 x 120 cm"],
-    stock: 34,
-    featured: false,
-    sortOrder: 5,
-  },
-  {
-    slug: "tapete-turco-algodao",
-    name: "Tapete Turco de Algodão",
-    categorySlug: "banho",
-    summary: "Trama firme, tipo sauna, que atravessa muitos anos de uso.",
-    description:
-      "Tecido em tear com algodão cardado. Fio grosso, peso alto e franjas amarradas à mão. Pode ser lavado na máquina sem deformar.",
-    material: "100% algodão cardado",
-    care: "Lavar à máquina em ciclo normal, água fria.",
-    priceCents: 11900,
-    compareAtCents: null,
-    imageUrl: photo(15852132),
-    gallery: [photo(2672634), photo(4210372)],
-    colors: [C.cru, C.areia, C.cinza],
-    sizes: ["50 x 70 cm", "60 x 90 cm"],
-    stock: 48,
-    featured: false,
-    sortOrder: 6,
-  },
-  {
-    slug: "organizador-de-banho",
-    badge: "novidade",
-    name: "Organizador de Banheiro em Fibra",
-    categorySlug: "banho",
-    summary: "Cesto para toalhas usadas, com estrutura que fica em pé sozinho.",
-    description:
-      "Cesto de fibra natural com alças de algodão trançado. Cabe o roupão e duas toalhas de banho. Base reforçada para apoiar no chão do boxe.",
-    material: "Fibra natural trançada e algodão",
-    care: "Limpar com pano úmido. Não submergir.",
-    priceCents: 15900,
-    compareAtCents: null,
-    imageUrl: photo(7303902),
-    gallery: [photo(7303899), photo(4210374)],
-    colors: [C.cru, C.caramelo],
-    sizes: ["35 x 35 x 45 cm"],
-    stock: 22,
-    featured: false,
-    sortOrder: 7,
-  },
-
-  // ---------------- MESA ----------------
-  {
-    slug: "toalha-de-mesa-linho-cru",
-    name: "Toalha de Mesa Linho Cru",
-    categorySlug: "mesa",
-    summary: "Caimento pesado, com barra de 3 cm costurada à mão.",
-    description:
-      "Linho lavado com peso suficiente para não voar com o ventilador ou o ar-condicionado. As medidas já consideram a queda de 30 cm em cada lado.",
-    material: "100% linho lavado, 200 g/m²",
-    care: "Lavar à máquina em água fria. Passar levemente úmido.",
-    priceCents: 39900,
-    compareAtCents: null,
-    imageUrl: photo(9850124),
-    gallery: [photo(6794583), photo(8101910)],
-    colors: [C.cru, C.areia, C.verde],
-    sizes: ["140 x 180 cm", "160 x 220 cm", "200 x 260 cm"],
-    stock: 20,
-    featured: true,
-    sortOrder: 1,
-  },
-  {
-    slug: "caminho-de-mesa-linho",
-    name: "Caminho de Mesa Linho",
-    categorySlug: "mesa",
-    summary: "Faixa central de 45 cm para mesas de 4 a 6 lugares.",
-    description:
-      "Alternativa mais leve que a toalha completa: veste o centro da mesa e deixa a madeira à mostra nas laterais. Fica bom com taças e sem nada.",
-    material: "100% linho lavado",
-    care: "Lavar à máquina em água fria.",
-    priceCents: 18900,
-    compareAtCents: null,
-    imageUrl: photo(6569305),
-    gallery: [photo(5566964), photo(9850124)],
-    colors: [C.cru, C.areia, C.terracota],
-    sizes: ["45 x 180 cm", "45 x 250 cm"],
-    stock: 36,
-    featured: false,
-    sortOrder: 2,
-  },
-  {
-    slug: "jogo-americano-linho",
-    name: "Jogo Americano Linho (4 peças)",
-    categorySlug: "mesa",
-    summary: "Quatro jogos individuais em linho, com costura dupla.",
-    description:
-      "Jogo individual em linho lavado com 35 x 50 cm. Substitui a toalha no dia a dia e vai à máquina sem cerimônia.",
-    material: "100% linho lavado",
-    care: "Lavar à máquina em água fria.",
-    priceCents: 17900,
-    compareAtCents: 21900,
-    imageUrl: photo(8101910),
-    gallery: [photo(6794583), photo(7668384)],
-    colors: [C.cru, C.areia, C.cinza, C.verde],
-    sizes: ["35 x 50 cm"],
-    stock: 64,
-    featured: true,
-    sortOrder: 3,
-  },
-  {
-    slug: "guardanapos-linho",
-    name: "Guardanapos de Linho (4 peças)",
-    categorySlug: "mesa",
-    summary: "Guardanapos de 45 x 45 cm com barra invisível.",
-    description:
-      "Quatro guardanapos em linho cru. Absorvem melhor que os de algodão penteado e ganham textura a cada lavagem.",
-    material: "100% linho lavado",
-    care: "Lavar à máquina em água fria.",
-    priceCents: 12900,
-    compareAtCents: null,
-    imageUrl: photo(7668384),
-    gallery: [photo(8101910), photo(6569305)],
-    colors: [C.cru, C.areia, C.terracota, C.verde],
-    sizes: ["45 x 45 cm"],
-    stock: 90,
-    featured: false,
-    sortOrder: 4,
-  },
-  {
-    slug: "bowl-ceramica-areia",
-    name: "Bowl de Cerâmica Areia",
-    categorySlug: "mesa",
-    summary: "Esmalte fosco, apto para micro-ondas e lava-louças.",
-    description:
-      "Cerâmica artesanal com esmalte fosco de tom areia. Cada peça tem leve variação de cor — é o resultado da queima, não um defeito.",
-    material: "Cerâmica esmaltada a 1.240 °C",
-    care: "Lava-louças e micro-ondas.",
-    priceCents: 15900,
-    compareAtCents: null,
-    imageUrl: photo(5566964),
-    gallery: [photo(7668384), photo(10622354)],
-    colors: [C.areia, C.branco, C.verde],
-    sizes: ["15 cm de diâmetro", "20 cm de diâmetro"],
-    stock: 42,
-    featured: false,
-    sortOrder: 5,
-  },
-  {
-    slug: "jogo-de-pratos-ceramica",
-    name: "Jogo de Pratos Cerâmica Cru (12 peças)",
-    categorySlug: "mesa",
-    summary: "Quatro pratos rasos, quatro fundos e quatro sobremesa.",
-    description:
-      "Serviço completo em cerâmica de tom cru com borda levemente irregular. Empilha reto, sem ruído, e aguenta uso diário na máquina.",
-    material: "Cerâmica esmaltada a 1.240 °C",
-    care: "Lava-louças e micro-ondas.",
-    priceCents: 44900,
-    compareAtCents: 52900,
-    imageUrl: photo(6794583),
-    gallery: [photo(10622354), photo(30539634)],
-    colors: [C.cru, C.areia, C.grafite],
-    sizes: ["12 peças", "18 peças"],
-    stock: 16,
-    featured: true,
-    sortOrder: 6,
-  },
-  {
-    slug: "aparador-de-mesa-madeira",
-    badge: "novidade",
-    name: "Aparador de Mesa em Madeira",
-    categorySlug: "mesa",
-    summary: "Tábua maciça de eucalipto com tratamento para alimento.",
-    description:
-      "Aparador em madeira maciça com acabamento em óleo mineral. Serve para apoiar as travessas quentes e como peça central quando não está em uso.",
-    material: "Madeira maciça de eucalipto com óleo mineral",
-    care: "Lavar à mão. Reaplicar óleo a cada seis meses.",
-    priceCents: 24900,
-    compareAtCents: null,
-    imageUrl: photo(30539634),
-    gallery: [photo(6956739), photo(33039671)],
-    colors: [C.caramelo],
-    sizes: ["30 x 45 cm", "40 x 60 cm"],
-    stock: 28,
-    featured: false,
-    sortOrder: 7,
-  },
-
-  // ---------------- DECORAÇÃO ----------------
-  {
-    slug: "vaso-ceramica-matte",
-    name: "Vaso de Cerâmica Matte",
-    categorySlug: "decoracao",
-    summary: "Base estreita, cor fosca, boa para ramos secos.",
-    description:
-      "Vaso torcido à mão com esmalte fosco. Por ter base estreita, mantém ramos longos em pé sem apoio. Não é impermeabilizado para água — foi pensado para flor seca.",
-    material: "Cerâmica com esmalte fosco",
-    care: "Limpar com pano seco.",
-    priceCents: 18900,
-    compareAtCents: null,
-    imageUrl: photo(8217302),
-    gallery: [photo(27975928), photo(8217492)],
-    colors: [C.branco, C.areia, C.terracota],
-    sizes: ["Altura 18 cm", "Altura 26 cm"],
-    stock: 38,
-    featured: true,
-    sortOrder: 1,
-  },
-  {
-    slug: "porta-velas-vidro-amber",
-    name: "Porta-Velas de Vidro Âmbar",
-    categorySlug: "decoracao",
-    summary: "Vidro soprado que espalha luz quente.",
-    description:
-      "Porta-velas em vidro âmbar soprado à boca. Aceita vela de chá e vela de 3 cm de diâmetro. Cada peça tem bolhas de ar próprias do processo artesanal.",
-    material: "Vidro soprado artesanal",
-    care: "Lavar à mão com água morna.",
-    priceCents: 8900,
-    compareAtCents: null,
-    imageUrl: photo(6952334),
-    gallery: [photo(6794905), photo(6805423)],
-    colors: [C.amber],
-    sizes: ["Altura 10 cm", "Altura 15 cm"],
-    stock: 75,
-    featured: false,
-    sortOrder: 2,
-  },
-  {
-    slug: "kit-velas-de-soja",
-    name: "Kit Velas de Soja (3 unidades)",
-    categorySlug: "decoracao",
-    summary: "Cedro, íris e cera queima limpa por 25 horas cada.",
-    description:
-      "Três velas de cera de soja com pavio de algodão. Queima sem fuligem visível e rende cerca de 25 horas por vela. Pote de vidro reutilizável.",
-    material: "Cera de soja, essência e pavio de algodão",
-    care: "Cortar o pavio para 5 mm antes de acender.",
-    priceCents: 12900,
-    compareAtCents: 15900,
-    imageUrl: photo(6794905),
-    gallery: [photo(6952327), photo(7303976)],
-    colors: [C.cru],
-    sizes: ["3 x 180 g"],
-    stock: 60,
-    featured: true,
-    sortOrder: 3,
-  },
-  {
-    slug: "quadro-botanico-carvalho",
-    name: "Quadro Botânico com Moldura de Carvalho",
-    categorySlug: "decoracao",
-    summary: "Impressão em papel algodão, moldura de carvalho natural.",
-    description:
-      "Reprodução de prancha botânica impressa em papel de algodão 300 g, com moldura de carvalho sem verniz. Vidro comum, pronto para pendurar.",
-    material: "Papel de algodão 300 g, moldura de carvalho",
-    care: "Evitar luz solar direta.",
-    priceCents: 24900,
-    compareAtCents: null,
-    imageUrl: photo(8101555),
-    gallery: [photo(6952334), photo(27975928)],
-    colors: [C.cru, C.caramelo],
-    sizes: ["30 x 40 cm", "50 x 70 cm"],
-    stock: 24,
-    featured: false,
-    sortOrder: 4,
-  },
-  {
-    slug: "difusor-cedro-iris",
-    name: "Difusor de Varas Cedro & Íris",
-    categorySlug: "decoracao",
-    summary: "Frasco de 250 ml com 8 varas de rattan. Dura cerca de 3 meses.",
-    description:
-      "Difusor com base de álcool de cereais e notas de cedro, íris e âmbar. Vire as varas uma vez por semana para intensificar o aroma.",
-    material: "Fragrância em base alcoólica, varas de rattan",
-    care: "Manter longe de crianças e superfícies envernizadas.",
-    priceCents: 15900,
-    compareAtCents: null,
-    imageUrl: photo(6952327),
-    gallery: [photo(6805423), photo(6794905)],
-    colors: [C.cru],
-    sizes: ["250 ml"],
-    stock: 44,
-    featured: false,
-    sortOrder: 5,
-  },
-  {
-    slug: "bandeja-ceramica-e-oito",
-    badge: "novidade",
-    name: "Bandeja Cerâmica com Pés",
-    categorySlug: "decoracao",
-    summary: "Organiza velas, perfumes e o que costuma espalhar na bancada.",
-    description:
-      "Bandeja retangular em cerâmica com quatro pés baixos e esmalte fosco. Delimita o que fica exposto e esconde o que não interessa.",
-    material: "Cerâmica com esmalte fosco",
-    care: "Limpar com pano úmido.",
-    priceCents: 19900,
-    compareAtCents: null,
-    imageUrl: photo(8217492),
-    gallery: [photo(8217302), photo(27975928)],
-    colors: [C.branco, C.areia, C.grafite],
-    sizes: ["28 x 18 cm", "38 x 24 cm"],
-    stock: 30,
-    featured: true,
-    sortOrder: 6,
-  },
-];
-
-// Catálogo estático (sem banco): os dados acima são a fonte única da loja.
-export type Category = (typeof categorySeed)[number];
-
 export type Product = ProductSeed & {
   id: number;
   compareAtCents: number | null;
 };
+
+export const categorySeed: Category[] = catalogo.categorias.map((categoria) => ({
+  slug: categoria.slug,
+  name: categoria.nome,
+  tagline: categoria.descricao,
+  imageUrl: resolverImagem(categoria.imagem),
+  sortOrder: categoria.ordem,
+}));
+
+export const productSeed: ProductSeed[] = catalogo.produtos.map((produto) => ({
+  slug: produto.slug,
+  name: produto.nome,
+  categorySlug: produto.categoria,
+  summary: produto.resumo,
+  description: produto.descricao,
+  material: produto.material,
+  care: produto.cuidados,
+  priceCents: Math.round(produto.preco * 100),
+  compareAtCents:
+    produto.precoAntigo === null ? null : Math.round(produto.precoAntigo * 100),
+  imageUrl: resolverImagem(produto.imagem),
+  gallery: produto.galeria.map(resolverImagem),
+  colors: produto.cores.map((cor) => ({ name: cor.nome, hex: cor.hex })),
+  sizes: produto.tamanhos,
+  stock: produto.estoque,
+  featured: produto.destaque,
+  badge: produto.selo ?? undefined,
+  sortOrder: produto.ordem,
+}));
 
 export const categories: Category[] = [...categorySeed].sort(
   (a, b) => a.sortOrder - b.sortOrder,

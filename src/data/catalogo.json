@@ -1,0 +1,1075 @@
+{
+  "categorias": [
+    {
+      "slug": "cama",
+      "nome": "Cama",
+      "descricao": "Linho, percal e plumas para dormir melhor",
+      "imagem": "https://images.pexels.com/photos/19743612/pexels-photo-19743612.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "ordem": 1
+    },
+    {
+      "slug": "banho",
+      "nome": "Banho",
+      "descricao": "Felpudos de algodão que secam rápido",
+      "imagem": "https://images.pexels.com/photos/4210372/pexels-photo-4210372.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "ordem": 2
+    },
+    {
+      "slug": "mesa",
+      "nome": "Mesa",
+      "descricao": "Tecidos e peças para a mesa do dia a dia",
+      "imagem": "https://images.pexels.com/photos/9850124/pexels-photo-9850124.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "ordem": 3
+    },
+    {
+      "slug": "decoracao",
+      "nome": "Decoração",
+      "descricao": "Peças discretas que organizam o ambiente",
+      "imagem": "https://images.pexels.com/photos/8217302/pexels-photo-8217302.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "ordem": 4
+    }
+  ],
+  "produtos": [
+    {
+      "slug": "jogo-de-lencol-linho-lavado",
+      "nome": "Jogo de Lençol Linho Lavado",
+      "categoria": "cama",
+      "resumo": "4 peças em linho lavado 180 g/m², toque macio desde o primeiro uso.",
+      "descricao": "O lençol que dispensa ferro: o linho lavado já vem com o enrugado natural que caracteriza o tecido. Conjunto com lençol de elástico, lençol plano de topo e duas fronhas com acabamento de 8 cm. Fica mais macio a cada lavagem.",
+      "material": "100% linho europeu lavado, 180 g/m²",
+      "cuidados": "Lavar à máquina em água fria, ciclo delicado. Secar na sombra.",
+      "preco": 689.00,
+      "precoAntigo": 899.00,
+      "imagem": "https://images.pexels.com/photos/19743612/pexels-photo-19743612.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/12553184/pexels-photo-12553184.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/5629140/pexels-photo-5629140.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/18084887/pexels-photo-18084887.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Cru",
+          "hex": "#EDE3D4"
+        },
+        {
+          "nome": "Areia",
+          "hex": "#D9C6AE"
+        },
+        {
+          "nome": "Terracota",
+          "hex": "#A8563A"
+        }
+      ],
+      "tamanhos": [
+        "Solteiro",
+        "Casal",
+        "Queen",
+        "King"
+      ],
+      "estoque": 24,
+      "destaque": true,
+      "selo": "quente",
+      "ordem": 1
+    },
+    {
+      "slug": "jogo-de-lencol-percal-400-fios",
+      "nome": "Jogo de Lençol Percal 400 Fios",
+      "categoria": "cama",
+      "resumo": "Percal 400 fios de algodão egípcio, toque liso e fresco.",
+      "descricao": "Percal de fios longos que mantém a temperatura estável durante a noite. Acabamento com costura reta embutida e elástico reforçado que segura o colchão depois de dezenas de lavagens.",
+      "material": "100% algodão egípcio, percal 400 fios",
+      "cuidados": "Lavar à máquina em até 40 °C. Não usar alvejante.",
+      "preco": 499.00,
+      "precoAntigo": null,
+      "imagem": "https://images.pexels.com/photos/28536695/pexels-photo-28536695.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/14510648/pexels-photo-14510648.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/7303685/pexels-photo-7303685.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Branco",
+          "hex": "#F6F3EE"
+        },
+        {
+          "nome": "Cru",
+          "hex": "#EDE3D4"
+        },
+        {
+          "nome": "Cinza",
+          "hex": "#B8B3AC"
+        }
+      ],
+      "tamanhos": [
+        "Solteiro",
+        "Casal",
+        "Queen",
+        "King"
+      ],
+      "estoque": 40,
+      "destaque": false,
+      "selo": null,
+      "ordem": 2
+    },
+    {
+      "slug": "edredom-pluma-bamboo",
+      "nome": "Edredom Pluma Bamboo",
+      "categoria": "cama",
+      "resumo": "Preenchimento leve de fibra de bambu, peso de cobertor de verão.",
+      "descricao": "Edredom com fibra de bambu oca, que circula o ar e evita acúmulo de umidade. Capa em microfibra com quilted em losangos largos. Indicado para quem transpira à noite.",
+      "material": "Capa em microfibra, preenchimento em fibra de bambu 300 g/m²",
+      "cuidados": "Lavar à máquina em ciclo delicado, secar na sombra.",
+      "preco": 899.00,
+      "precoAntigo": 1049.00,
+      "imagem": "https://images.pexels.com/photos/29100334/pexels-photo-29100334.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/12243565/pexels-photo-12243565.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/28536695/pexels-photo-28536695.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Branco",
+          "hex": "#F6F3EE"
+        },
+        {
+          "nome": "Areia",
+          "hex": "#D9C6AE"
+        }
+      ],
+      "tamanhos": [
+        "Solteiro",
+        "Casal",
+        "Queen",
+        "King"
+      ],
+      "estoque": 18,
+      "destaque": true,
+      "selo": "quente",
+      "ordem": 3
+    },
+    {
+      "slug": "manta-fio-de-malha",
+      "nome": "Manta Fio de Malha Cru",
+      "categoria": "cama",
+      "resumo": "Malha tubular de algodão, leve para o sofá e para o pé da cama.",
+      "descricao": "Tecida em fio de malha contínuo, sem emendas. Cai suavemente sobre o pé da cama e serve como manta de colo. Bordas acabadas à mão.",
+      "material": "100% algodão em fio de malha",
+      "cuidados": "Lavar à mão ou ciclo delicado. Secar na horizontal.",
+      "preco": 359.00,
+      "precoAntigo": null,
+      "imagem": "https://images.pexels.com/photos/5629140/pexels-photo-5629140.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/7303685/pexels-photo-7303685.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/12553184/pexels-photo-12553184.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Cru",
+          "hex": "#EDE3D4"
+        },
+        {
+          "nome": "Areia",
+          "hex": "#D9C6AE"
+        },
+        {
+          "nome": "Terracota",
+          "hex": "#A8563A"
+        }
+      ],
+      "tamanhos": [
+        "1,40 x 1,80 m",
+        "1,80 x 2,30 m"
+      ],
+      "estoque": 30,
+      "destaque": true,
+      "selo": "quente",
+      "ordem": 4
+    },
+    {
+      "slug": "capa-de-almofada-linho-par",
+      "nome": "Capa de Almofada Linho (par)",
+      "categoria": "cama",
+      "resumo": "Duas capas 40 x 40 cm com fechamento invisível.",
+      "descricao": "Par de capas em linho lavado com zíper embutido na base. Combine com o jogo de lençol ou use para quebrar a monotonia do branco.",
+      "material": "100% linho lavado",
+      "cuidados": "Lavar à máquina em água fria. Passar em temperatura baixa.",
+      "preco": 149.00,
+      "precoAntigo": null,
+      "imagem": "https://images.pexels.com/photos/18084887/pexels-photo-18084887.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/19743612/pexels-photo-19743612.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/7303685/pexels-photo-7303685.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Cru",
+          "hex": "#EDE3D4"
+        },
+        {
+          "nome": "Areia",
+          "hex": "#D9C6AE"
+        },
+        {
+          "nome": "Verde-oliva",
+          "hex": "#7A7E64"
+        },
+        {
+          "nome": "Grafite",
+          "hex": "#3C3A38"
+        }
+      ],
+      "tamanhos": [
+        "40 x 40 cm",
+        "45 x 45 cm"
+      ],
+      "estoque": 60,
+      "destaque": false,
+      "selo": null,
+      "ordem": 5
+    },
+    {
+      "slug": "colcha-chenille-areia",
+      "nome": "Colcha Chenille Areia",
+      "categoria": "cama",
+      "resumo": "Trama em chenille aveludada com caimento reto.",
+      "descricao": "Colcha estruturada que veste a cama até o chão e dispensa capa de colchão. A trama chenille tem aparência de veludo e não desfia nas bordas.",
+      "material": "Chenille em 72% algodão e 28% poliéster",
+      "cuidados": "Lavar em ciclo delicado com água fria. Não torcer.",
+      "preco": 749.00,
+      "precoAntigo": 869.00,
+      "imagem": "https://images.pexels.com/photos/12243565/pexels-photo-12243565.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/29100334/pexels-photo-29100334.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/14510648/pexels-photo-14510648.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Areia",
+          "hex": "#D9C6AE"
+        },
+        {
+          "nome": "Cinza",
+          "hex": "#B8B3AC"
+        },
+        {
+          "nome": "Terracota",
+          "hex": "#A8563A"
+        }
+      ],
+      "tamanhos": [
+        "Casal",
+        "Queen",
+        "King"
+      ],
+      "estoque": 14,
+      "destaque": false,
+      "selo": null,
+      "ordem": 6
+    },
+    {
+      "slug": "protetor-de-colchao-impermeavel",
+      "nome": "Protetor de Colchão Impermeável",
+      "categoria": "cama",
+      "resumo": "Barreira silenciosa contra líquidos e ácaros.",
+      "descricao": "Membrana de TPU revestida com malha de algodão. Não faz barulho de plástico e não esquenta. Ajuste com saia de elástico até 40 cm de altura.",
+      "material": "Face em malha de algodão, membrana TPU",
+      "cuidados": "Lavar à máquina em água fria. Não usar secadora.",
+      "preco": 249.00,
+      "precoAntigo": null,
+      "imagem": "https://images.pexels.com/photos/14510648/pexels-photo-14510648.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/7303685/pexels-photo-7303685.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/28536695/pexels-photo-28536695.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Branco",
+          "hex": "#F6F3EE"
+        }
+      ],
+      "tamanhos": [
+        "Solteiro",
+        "Casal",
+        "Queen",
+        "King"
+      ],
+      "estoque": 45,
+      "destaque": false,
+      "selo": null,
+      "ordem": 7
+    },
+    {
+      "slug": "kit-fronhas-percal",
+      "nome": "Kit 2 Fronhas Percal 400 Fios",
+      "categoria": "cama",
+      "resumo": "Fronhas com abertura em envelope, que não deixam a almofada escapar.",
+      "descricao": "O mesmo percal do jogo de lençol, vendido separado para quem gosta de trocar fronhas com frequência. Abertura em envelope evita o contato do zíper com o rosto.",
+      "material": "100% algodão egípcio, percal 400 fios",
+      "cuidados": "Lavar à máquina em até 40 °C.",
+      "preco": 119.00,
+      "precoAntigo": null,
+      "imagem": "https://images.pexels.com/photos/12553184/pexels-photo-12553184.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/19743612/pexels-photo-19743612.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/18084887/pexels-photo-18084887.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Branco",
+          "hex": "#F6F3EE"
+        },
+        {
+          "nome": "Cru",
+          "hex": "#EDE3D4"
+        },
+        {
+          "nome": "Cinza",
+          "hex": "#B8B3AC"
+        }
+      ],
+      "tamanhos": [
+        "30 x 40 cm",
+        "50 x 70 cm"
+      ],
+      "estoque": 80,
+      "destaque": false,
+      "selo": "novidade",
+      "ordem": 8
+    },
+    {
+      "slug": "toalha-banho-felpudo-500",
+      "nome": "Toalha de Banho Felpudo 500 g/m²",
+      "categoria": "banho",
+      "resumo": "Absorção alta com volume médio — seca em poucas horas.",
+      "descricao": "Felpudo de algodão pima com 500 g/m². O equilíbrio certo entre maciez e secagem rápida: pesa menos que as toalhas de hotel e absorve mais água por grama de tecido.",
+      "material": "100% algodão pima, 500 g/m²",
+      "cuidados": "Lavar à máquina em até 40 °C. Evitar amaciante.",
+      "preco": 129.00,
+      "precoAntigo": 159.00,
+      "imagem": "https://images.pexels.com/photos/4210372/pexels-photo-4210372.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/4210376/pexels-photo-4210376.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/4210378/pexels-photo-4210378.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Branco",
+          "hex": "#F6F3EE"
+        },
+        {
+          "nome": "Areia",
+          "hex": "#D9C6AE"
+        },
+        {
+          "nome": "Cinza",
+          "hex": "#B8B3AC"
+        },
+        {
+          "nome": "Terracota",
+          "hex": "#A8563A"
+        }
+      ],
+      "tamanhos": [
+        "70 x 140 cm"
+      ],
+      "estoque": 120,
+      "destaque": true,
+      "selo": "quente",
+      "ordem": 1
+    },
+    {
+      "slug": "toalha-rosto-pima",
+      "nome": "Toalha de Rosto Pima",
+      "categoria": "banho",
+      "resumo": "30 x 30 cm, ideal para o lavabo e a pia do banheiro.",
+      "descricao": "Peça pequena com acabamento de borda dupla. Combine um conjunto de três cores neutras e troque a cada dois dias.",
+      "material": "100% algodão pima, 500 g/m²",
+      "cuidados": "Lavar à máquina em água morna.",
+      "preco": 59.00,
+      "precoAntigo": null,
+      "imagem": "https://images.pexels.com/photos/2672634/pexels-photo-2672634.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/15852132/pexels-photo-15852132.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/4210372/pexels-photo-4210372.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Branco",
+          "hex": "#F6F3EE"
+        },
+        {
+          "nome": "Cru",
+          "hex": "#EDE3D4"
+        },
+        {
+          "nome": "Areia",
+          "hex": "#D9C6AE"
+        },
+        {
+          "nome": "Cinza",
+          "hex": "#B8B3AC"
+        }
+      ],
+      "tamanhos": [
+        "30 x 30 cm"
+      ],
+      "estoque": 200,
+      "destaque": false,
+      "selo": null,
+      "ordem": 2
+    },
+    {
+      "slug": "kit-tres-toalhas-pima",
+      "nome": "Kit 3 Toalhas Pima",
+      "categoria": "banho",
+      "resumo": "Uma de banho, uma de rosto e uma meio-termo, na mesma cor.",
+      "descricao": "Kit para uma pessoa, com as três medidas usadas no dia a dia. Embalado em saco de algodão cru, pronto para presente.",
+      "material": "100% algodão pima, 500 g/m²",
+      "cuidados": "Lavar à máquina em até 40 °C. Evitar amaciante.",
+      "preco": 329.00,
+      "precoAntigo": 399.00,
+      "imagem": "https://images.pexels.com/photos/4210378/pexels-photo-4210378.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/4210372/pexels-photo-4210372.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/15852132/pexels-photo-15852132.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Branco",
+          "hex": "#F6F3EE"
+        },
+        {
+          "nome": "Areia",
+          "hex": "#D9C6AE"
+        },
+        {
+          "nome": "Cinza",
+          "hex": "#B8B3AC"
+        },
+        {
+          "nome": "Verde-oliva",
+          "hex": "#7A7E64"
+        }
+      ],
+      "tamanhos": [
+        "Único"
+      ],
+      "estoque": 55,
+      "destaque": true,
+      "selo": "quente",
+      "ordem": 3
+    },
+    {
+      "slug": "roupao-pima-cru",
+      "nome": "Roupão Pima Cru",
+      "categoria": "banho",
+      "resumo": "Modelagem reta com cinto da mesma cor e capuz baixo.",
+      "descricao": "Roupão em felpudo pima com gola em xale e capuz raso, que não marca depois de seco. Dois bolsos frontais com reforço interno.",
+      "material": "100% algodão pima, 480 g/m²",
+      "cuidados": "Lavar em ciclo delicado. Secar na sombra.",
+      "preco": 459.00,
+      "precoAntigo": null,
+      "imagem": "https://images.pexels.com/photos/4210317/pexels-photo-4210317.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/4210371/pexels-photo-4210371.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/7303899/pexels-photo-7303899.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Cru",
+          "hex": "#EDE3D4"
+        },
+        {
+          "nome": "Branco",
+          "hex": "#F6F3EE"
+        },
+        {
+          "nome": "Grafite",
+          "hex": "#3C3A38"
+        }
+      ],
+      "tamanhos": [
+        "P",
+        "M",
+        "G",
+        "GG"
+      ],
+      "estoque": 26,
+      "destaque": false,
+      "selo": null,
+      "ordem": 4
+    },
+    {
+      "slug": "tapete-banho-bambu",
+      "nome": "Tapete de Banho Bambu",
+      "categoria": "banho",
+      "resumo": "Sai da caixa seco: o bambu não retém água no piso.",
+      "descricao": "Tecido plano de fibra de bambu com base antiderrapante. Seca em minutos e não cria cheiro de umidade em banheiros sem janela.",
+      "material": "Fibra de bambu com base antiderrapante",
+      "cuidados": "Lavar à mão com sabão neutro. Secar na horizontal.",
+      "preco": 189.00,
+      "precoAntigo": null,
+      "imagem": "https://images.pexels.com/photos/4210371/pexels-photo-4210371.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/4210374/pexels-photo-4210374.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/7303899/pexels-photo-7303899.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Cru",
+          "hex": "#EDE3D4"
+        },
+        {
+          "nome": "Caramelo",
+          "hex": "#C08A57"
+        },
+        {
+          "nome": "Grafite",
+          "hex": "#3C3A38"
+        }
+      ],
+      "tamanhos": [
+        "60 x 90 cm",
+        "80 x 120 cm"
+      ],
+      "estoque": 34,
+      "destaque": false,
+      "selo": null,
+      "ordem": 5
+    },
+    {
+      "slug": "tapete-turco-algodao",
+      "nome": "Tapete Turco de Algodão",
+      "categoria": "banho",
+      "resumo": "Trama firme, tipo sauna, que atravessa muitos anos de uso.",
+      "descricao": "Tecido em tear com algodão cardado. Fio grosso, peso alto e franjas amarradas à mão. Pode ser lavado na máquina sem deformar.",
+      "material": "100% algodão cardado",
+      "cuidados": "Lavar à máquina em ciclo normal, água fria.",
+      "preco": 119.00,
+      "precoAntigo": null,
+      "imagem": "https://images.pexels.com/photos/15852132/pexels-photo-15852132.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/2672634/pexels-photo-2672634.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/4210372/pexels-photo-4210372.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Cru",
+          "hex": "#EDE3D4"
+        },
+        {
+          "nome": "Areia",
+          "hex": "#D9C6AE"
+        },
+        {
+          "nome": "Cinza",
+          "hex": "#B8B3AC"
+        }
+      ],
+      "tamanhos": [
+        "50 x 70 cm",
+        "60 x 90 cm"
+      ],
+      "estoque": 48,
+      "destaque": false,
+      "selo": null,
+      "ordem": 6
+    },
+    {
+      "slug": "organizador-de-banho",
+      "nome": "Organizador de Banheiro em Fibra",
+      "categoria": "banho",
+      "resumo": "Cesto para toalhas usadas, com estrutura que fica em pé sozinho.",
+      "descricao": "Cesto de fibra natural com alças de algodão trançado. Cabe o roupão e duas toalhas de banho. Base reforçada para apoiar no chão do boxe.",
+      "material": "Fibra natural trançada e algodão",
+      "cuidados": "Limpar com pano úmido. Não submergir.",
+      "preco": 159.00,
+      "precoAntigo": null,
+      "imagem": "https://images.pexels.com/photos/7303902/pexels-photo-7303902.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/7303899/pexels-photo-7303899.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/4210374/pexels-photo-4210374.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Cru",
+          "hex": "#EDE3D4"
+        },
+        {
+          "nome": "Caramelo",
+          "hex": "#C08A57"
+        }
+      ],
+      "tamanhos": [
+        "35 x 35 x 45 cm"
+      ],
+      "estoque": 22,
+      "destaque": false,
+      "selo": "novidade",
+      "ordem": 7
+    },
+    {
+      "slug": "toalha-de-mesa-linho-cru",
+      "nome": "Toalha de Mesa Linho Cru",
+      "categoria": "mesa",
+      "resumo": "Caimento pesado, com barra de 3 cm costurada à mão.",
+      "descricao": "Linho lavado com peso suficiente para não voar com o ventilador ou o ar-condicionado. As medidas já consideram a queda de 30 cm em cada lado.",
+      "material": "100% linho lavado, 200 g/m²",
+      "cuidados": "Lavar à máquina em água fria. Passar levemente úmido.",
+      "preco": 399.00,
+      "precoAntigo": null,
+      "imagem": "https://images.pexels.com/photos/9850124/pexels-photo-9850124.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/6794583/pexels-photo-6794583.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/8101910/pexels-photo-8101910.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Cru",
+          "hex": "#EDE3D4"
+        },
+        {
+          "nome": "Areia",
+          "hex": "#D9C6AE"
+        },
+        {
+          "nome": "Verde-oliva",
+          "hex": "#7A7E64"
+        }
+      ],
+      "tamanhos": [
+        "140 x 180 cm",
+        "160 x 220 cm",
+        "200 x 260 cm"
+      ],
+      "estoque": 20,
+      "destaque": true,
+      "selo": "quente",
+      "ordem": 1
+    },
+    {
+      "slug": "caminho-de-mesa-linho",
+      "nome": "Caminho de Mesa Linho",
+      "categoria": "mesa",
+      "resumo": "Faixa central de 45 cm para mesas de 4 a 6 lugares.",
+      "descricao": "Alternativa mais leve que a toalha completa: veste o centro da mesa e deixa a madeira à mostra nas laterais. Fica bom com taças e sem nada.",
+      "material": "100% linho lavado",
+      "cuidados": "Lavar à máquina em água fria.",
+      "preco": 189.00,
+      "precoAntigo": null,
+      "imagem": "https://images.pexels.com/photos/6569305/pexels-photo-6569305.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/5566964/pexels-photo-5566964.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/9850124/pexels-photo-9850124.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Cru",
+          "hex": "#EDE3D4"
+        },
+        {
+          "nome": "Areia",
+          "hex": "#D9C6AE"
+        },
+        {
+          "nome": "Terracota",
+          "hex": "#A8563A"
+        }
+      ],
+      "tamanhos": [
+        "45 x 180 cm",
+        "45 x 250 cm"
+      ],
+      "estoque": 36,
+      "destaque": false,
+      "selo": null,
+      "ordem": 2
+    },
+    {
+      "slug": "jogo-americano-linho",
+      "nome": "Jogo Americano Linho (4 peças)",
+      "categoria": "mesa",
+      "resumo": "Quatro jogos individuais em linho, com costura dupla.",
+      "descricao": "Jogo individual em linho lavado com 35 x 50 cm. Substitui a toalha no dia a dia e vai à máquina sem cerimônia.",
+      "material": "100% linho lavado",
+      "cuidados": "Lavar à máquina em água fria.",
+      "preco": 179.00,
+      "precoAntigo": 219.00,
+      "imagem": "https://images.pexels.com/photos/8101910/pexels-photo-8101910.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/6794583/pexels-photo-6794583.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/7668384/pexels-photo-7668384.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Cru",
+          "hex": "#EDE3D4"
+        },
+        {
+          "nome": "Areia",
+          "hex": "#D9C6AE"
+        },
+        {
+          "nome": "Cinza",
+          "hex": "#B8B3AC"
+        },
+        {
+          "nome": "Verde-oliva",
+          "hex": "#7A7E64"
+        }
+      ],
+      "tamanhos": [
+        "35 x 50 cm"
+      ],
+      "estoque": 64,
+      "destaque": true,
+      "selo": "quente",
+      "ordem": 3
+    },
+    {
+      "slug": "guardanapos-linho",
+      "nome": "Guardanapos de Linho (4 peças)",
+      "categoria": "mesa",
+      "resumo": "Guardanapos de 45 x 45 cm com barra invisível.",
+      "descricao": "Quatro guardanapos em linho cru. Absorvem melhor que os de algodão penteado e ganham textura a cada lavagem.",
+      "material": "100% linho lavado",
+      "cuidados": "Lavar à máquina em água fria.",
+      "preco": 129.00,
+      "precoAntigo": null,
+      "imagem": "https://images.pexels.com/photos/7668384/pexels-photo-7668384.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/8101910/pexels-photo-8101910.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/6569305/pexels-photo-6569305.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Cru",
+          "hex": "#EDE3D4"
+        },
+        {
+          "nome": "Areia",
+          "hex": "#D9C6AE"
+        },
+        {
+          "nome": "Terracota",
+          "hex": "#A8563A"
+        },
+        {
+          "nome": "Verde-oliva",
+          "hex": "#7A7E64"
+        }
+      ],
+      "tamanhos": [
+        "45 x 45 cm"
+      ],
+      "estoque": 90,
+      "destaque": false,
+      "selo": null,
+      "ordem": 4
+    },
+    {
+      "slug": "bowl-ceramica-areia",
+      "nome": "Bowl de Cerâmica Areia",
+      "categoria": "mesa",
+      "resumo": "Esmalte fosco, apto para micro-ondas e lava-louças.",
+      "descricao": "Cerâmica artesanal com esmalte fosco de tom areia. Cada peça tem leve variação de cor — é o resultado da queima, não um defeito.",
+      "material": "Cerâmica esmaltada a 1.240 °C",
+      "cuidados": "Lava-louças e micro-ondas.",
+      "preco": 159.00,
+      "precoAntigo": null,
+      "imagem": "https://images.pexels.com/photos/5566964/pexels-photo-5566964.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/7668384/pexels-photo-7668384.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/10622354/pexels-photo-10622354.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Areia",
+          "hex": "#D9C6AE"
+        },
+        {
+          "nome": "Branco",
+          "hex": "#F6F3EE"
+        },
+        {
+          "nome": "Verde-oliva",
+          "hex": "#7A7E64"
+        }
+      ],
+      "tamanhos": [
+        "15 cm de diâmetro",
+        "20 cm de diâmetro"
+      ],
+      "estoque": 42,
+      "destaque": false,
+      "selo": null,
+      "ordem": 5
+    },
+    {
+      "slug": "jogo-de-pratos-ceramica",
+      "nome": "Jogo de Pratos Cerâmica Cru (12 peças)",
+      "categoria": "mesa",
+      "resumo": "Quatro pratos rasos, quatro fundos e quatro sobremesa.",
+      "descricao": "Serviço completo em cerâmica de tom cru com borda levemente irregular. Empilha reto, sem ruído, e aguenta uso diário na máquina.",
+      "material": "Cerâmica esmaltada a 1.240 °C",
+      "cuidados": "Lava-louças e micro-ondas.",
+      "preco": 449.00,
+      "precoAntigo": 529.00,
+      "imagem": "https://images.pexels.com/photos/6794583/pexels-photo-6794583.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/10622354/pexels-photo-10622354.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/30539634/pexels-photo-30539634.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Cru",
+          "hex": "#EDE3D4"
+        },
+        {
+          "nome": "Areia",
+          "hex": "#D9C6AE"
+        },
+        {
+          "nome": "Grafite",
+          "hex": "#3C3A38"
+        }
+      ],
+      "tamanhos": [
+        "12 peças",
+        "18 peças"
+      ],
+      "estoque": 16,
+      "destaque": true,
+      "selo": "quente",
+      "ordem": 6
+    },
+    {
+      "slug": "aparador-de-mesa-madeira",
+      "nome": "Aparador de Mesa em Madeira",
+      "categoria": "mesa",
+      "resumo": "Tábua maciça de eucalipto com tratamento para alimento.",
+      "descricao": "Aparador em madeira maciça com acabamento em óleo mineral. Serve para apoiar as travessas quentes e como peça central quando não está em uso.",
+      "material": "Madeira maciça de eucalipto com óleo mineral",
+      "cuidados": "Lavar à mão. Reaplicar óleo a cada seis meses.",
+      "preco": 249.00,
+      "precoAntigo": null,
+      "imagem": "https://images.pexels.com/photos/30539634/pexels-photo-30539634.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/6956739/pexels-photo-6956739.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/33039671/pexels-photo-33039671.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Caramelo",
+          "hex": "#C08A57"
+        }
+      ],
+      "tamanhos": [
+        "30 x 45 cm",
+        "40 x 60 cm"
+      ],
+      "estoque": 28,
+      "destaque": false,
+      "selo": "novidade",
+      "ordem": 7
+    },
+    {
+      "slug": "vaso-ceramica-matte",
+      "nome": "Vaso de Cerâmica Matte",
+      "categoria": "decoracao",
+      "resumo": "Base estreita, cor fosca, boa para ramos secos.",
+      "descricao": "Vaso torcido à mão com esmalte fosco. Por ter base estreita, mantém ramos longos em pé sem apoio. Não é impermeabilizado para água — foi pensado para flor seca.",
+      "material": "Cerâmica com esmalte fosco",
+      "cuidados": "Limpar com pano seco.",
+      "preco": 189.00,
+      "precoAntigo": null,
+      "imagem": "https://images.pexels.com/photos/8217302/pexels-photo-8217302.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/27975928/pexels-photo-27975928.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/8217492/pexels-photo-8217492.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Branco",
+          "hex": "#F6F3EE"
+        },
+        {
+          "nome": "Areia",
+          "hex": "#D9C6AE"
+        },
+        {
+          "nome": "Terracota",
+          "hex": "#A8563A"
+        }
+      ],
+      "tamanhos": [
+        "Altura 18 cm",
+        "Altura 26 cm"
+      ],
+      "estoque": 38,
+      "destaque": true,
+      "selo": "quente",
+      "ordem": 1
+    },
+    {
+      "slug": "porta-velas-vidro-amber",
+      "nome": "Porta-Velas de Vidro Âmbar",
+      "categoria": "decoracao",
+      "resumo": "Vidro soprado que espalha luz quente.",
+      "descricao": "Porta-velas em vidro âmbar soprado à boca. Aceita vela de chá e vela de 3 cm de diâmetro. Cada peça tem bolhas de ar próprias do processo artesanal.",
+      "material": "Vidro soprado artesanal",
+      "cuidados": "Lavar à mão com água morna.",
+      "preco": 89.00,
+      "precoAntigo": null,
+      "imagem": "https://images.pexels.com/photos/6952334/pexels-photo-6952334.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/6794905/pexels-photo-6794905.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/6805423/pexels-photo-6805423.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Âmbar",
+          "hex": "#C98C4A"
+        }
+      ],
+      "tamanhos": [
+        "Altura 10 cm",
+        "Altura 15 cm"
+      ],
+      "estoque": 75,
+      "destaque": false,
+      "selo": null,
+      "ordem": 2
+    },
+    {
+      "slug": "kit-velas-de-soja",
+      "nome": "Kit Velas de Soja (3 unidades)",
+      "categoria": "decoracao",
+      "resumo": "Cedro, íris e cera queima limpa por 25 horas cada.",
+      "descricao": "Três velas de cera de soja com pavio de algodão. Queima sem fuligem visível e rende cerca de 25 horas por vela. Pote de vidro reutilizável.",
+      "material": "Cera de soja, essência e pavio de algodão",
+      "cuidados": "Cortar o pavio para 5 mm antes de acender.",
+      "preco": 129.00,
+      "precoAntigo": 159.00,
+      "imagem": "https://images.pexels.com/photos/6794905/pexels-photo-6794905.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/6952327/pexels-photo-6952327.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/7303976/pexels-photo-7303976.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Cru",
+          "hex": "#EDE3D4"
+        }
+      ],
+      "tamanhos": [
+        "3 x 180 g"
+      ],
+      "estoque": 60,
+      "destaque": true,
+      "selo": "quente",
+      "ordem": 3
+    },
+    {
+      "slug": "quadro-botanico-carvalho",
+      "nome": "Quadro Botânico com Moldura de Carvalho",
+      "categoria": "decoracao",
+      "resumo": "Impressão em papel algodão, moldura de carvalho natural.",
+      "descricao": "Reprodução de prancha botânica impressa em papel de algodão 300 g, com moldura de carvalho sem verniz. Vidro comum, pronto para pendurar.",
+      "material": "Papel de algodão 300 g, moldura de carvalho",
+      "cuidados": "Evitar luz solar direta.",
+      "preco": 249.00,
+      "precoAntigo": null,
+      "imagem": "https://images.pexels.com/photos/8101555/pexels-photo-8101555.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/6952334/pexels-photo-6952334.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/27975928/pexels-photo-27975928.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Cru",
+          "hex": "#EDE3D4"
+        },
+        {
+          "nome": "Caramelo",
+          "hex": "#C08A57"
+        }
+      ],
+      "tamanhos": [
+        "30 x 40 cm",
+        "50 x 70 cm"
+      ],
+      "estoque": 24,
+      "destaque": false,
+      "selo": null,
+      "ordem": 4
+    },
+    {
+      "slug": "difusor-cedro-iris",
+      "nome": "Difusor de Varas Cedro & Íris",
+      "categoria": "decoracao",
+      "resumo": "Frasco de 250 ml com 8 varas de rattan. Dura cerca de 3 meses.",
+      "descricao": "Difusor com base de álcool de cereais e notas de cedro, íris e âmbar. Vire as varas uma vez por semana para intensificar o aroma.",
+      "material": "Fragrância em base alcoólica, varas de rattan",
+      "cuidados": "Manter longe de crianças e superfícies envernizadas.",
+      "preco": 159.00,
+      "precoAntigo": null,
+      "imagem": "https://images.pexels.com/photos/6952327/pexels-photo-6952327.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/6805423/pexels-photo-6805423.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/6794905/pexels-photo-6794905.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Cru",
+          "hex": "#EDE3D4"
+        }
+      ],
+      "tamanhos": [
+        "250 ml"
+      ],
+      "estoque": 44,
+      "destaque": false,
+      "selo": null,
+      "ordem": 5
+    },
+    {
+      "slug": "bandeja-ceramica-e-oito",
+      "nome": "Bandeja Cerâmica com Pés",
+      "categoria": "decoracao",
+      "resumo": "Organiza velas, perfumes e o que costuma espalhar na bancada.",
+      "descricao": "Bandeja retangular em cerâmica com quatro pés baixos e esmalte fosco. Delimita o que fica exposto e esconde o que não interessa.",
+      "material": "Cerâmica com esmalte fosco",
+      "cuidados": "Limpar com pano úmido.",
+      "preco": 199.00,
+      "precoAntigo": null,
+      "imagem": "https://images.pexels.com/photos/8217492/pexels-photo-8217492.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+      "galeria": [
+        "https://images.pexels.com/photos/8217302/pexels-photo-8217302.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+        "https://images.pexels.com/photos/27975928/pexels-photo-27975928.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+      ],
+      "cores": [
+        {
+          "nome": "Branco",
+          "hex": "#F6F3EE"
+        },
+        {
+          "nome": "Areia",
+          "hex": "#D9C6AE"
+        },
+        {
+          "nome": "Grafite",
+          "hex": "#3C3A38"
+        }
+      ],
+      "tamanhos": [
+        "28 x 18 cm",
+        "38 x 24 cm"
+      ],
+      "estoque": 30,
+      "destaque": true,
+      "selo": "novidade",
+      "ordem": 6
+    }
+  ]
+}
