@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Product } from "@/db/schema";
+import type { Product } from "@/lib/catalog";
 import { discountPercent, formatPrice } from "@/lib/format";
 import { Photo } from "./photo";
 

@@ -1,7 +1,9 @@
 "use client";
 
-import { useActionState, useState } from "react";
-import { placeOrderAction, type CheckoutState } from "@/app/actions";
+import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { clearCart, type ResolvedCartLine } from "@/lib/cart";
+import { generateOrderCode, saveOrder } from "@/lib/orders";
 import {
   FREE_SHIPPING_THRESHOLD_CENTS,
   EXPRESS_SHIPPING_CENTS,
@@ -29,20 +31,101 @@ const paymentOptions = [
   { value: "boleto", label: "Boleto", note: "Pedido liberado em 2 dias úteis" },
 ];
 
-export function CheckoutForm({ subtotalCents }: { subtotalCents: number }) {
-  const [state, formAction, pending] = useActionState<CheckoutState, FormData>(
-    placeOrderAction,
-    null,
-  );
+const required: Array<[string, string]> = [
+  ["customerName", "Informe seu nome completo."],
+  ["email", "Informe um e-mail válido."],
+  ["zip", "Informe o CEP."],
+  ["street", "Informe a rua."],
+  ["number", "Informe o número."],
+  ["city", "Informe a cidade."],
+  ["state", "Informe o estado."],
+];
+
+export function CheckoutForm({
+  subtotalCents,
+  lines,
+}: {
+  subtotalCents: number;
+  lines: ResolvedCartLine[];
+}) {
+  const router = useRouter();
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [shippingMethod, setShippingMethod] = useState("standard");
-  const errors = state?.errors ?? {};
   const shipping = shippingCentsFor(subtotalCents, shippingMethod);
+
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const values: Record<string, string> = {};
+    for (const key of [
+      "customerName", "email", "phone", "zip", "street", "number",
+      "complement", "district", "city", "state",
+      "shippingMethod", "paymentMethod", "notes",
+    ]) {
+      values[key] = (formData.get(key) ?? "").toString().trim();
+    }
+
+    const nextErrors: Record<string, string> = {};
+    for (const [field, message] of required) {
+      if (!values[field]) nextErrors[field] = message;
+    }
+    if (values.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email)) {
+      nextErrors.email = "Informe um e-mail válido.";
+    }
+    if (values.zip && !/^\d{5}-?\d{3}$/.test(values.zip)) {
+      nextErrors.zip = "Use o formato 00000-000.";
+    }
+    if (!lines.length) {
+      setErrors({ form: "Sua sacola está vazia." });
+      return;
+    }
+    if (Object.keys(nextErrors).length) {
+      setErrors(nextErrors);
+      return;
+    }
+
+    const method = values.shippingMethod === "express" ? "express" : "standard";
+    const shippingCents = shippingCentsFor(subtotalCents, method);
+    const code = generateOrderCode();
+    saveOrder({
+      code,
+      customerName: values.customerName,
+      email: values.email,
+      phone: values.phone,
+      zip: values.zip,
+      street: values.street,
+      number: values.number,
+      complement: values.complement,
+      district: values.district,
+      city: values.city,
+      state: values.state.slice(0, 2).toUpperCase(),
+      shippingMethod: method,
+      paymentMethod: values.paymentMethod || "pix",
+      notes: values.notes,
+      subtotalCents,
+      shippingCents,
+      totalCents: subtotalCents + shippingCents,
+      status: "confirmado",
+      createdAt: new Date().toISOString(),
+      items: lines.map((line) => ({
+        name: line.product.name,
+        slug: line.product.slug,
+        imageUrl: line.product.imageUrl,
+        priceCents: line.product.priceCents,
+        quantity: line.quantity,
+        color: line.color,
+        size: line.size,
+      })),
+    });
+    clearCart();
+    router.push(`/pedido/?code=${code}`);
+  };
 
   const error = (field: string) =>
     errors[field] ? <p className="mt-1 text-sm text-clay">{errors[field]}</p> : null;
 
   return (
-    <form action={formAction} className="grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
+    <form onSubmit={onSubmit} className="grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
       <div className="space-y-10">
         <section>
           <h2 className="text-[1.3rem]">Seus dados</h2>
@@ -206,15 +289,15 @@ export function CheckoutForm({ subtotalCents }: { subtotalCents: number }) {
           </div>
         </dl>
 
-        <button type="submit" className="btn btn-primary mt-6 w-full" disabled={pending}>
-          {pending ? "Enviando" : "Confirmar pedido"}
+        <button type="submit" className="btn btn-primary mt-6 w-full">
+          Confirmar pedido
         </button>
 
         {errors.form ? <p className="mt-4 text-sm text-clay">{errors.form}</p> : null}
 
         <p className="mt-4 text-sm text-stone">
-          Ao confirmar, você recebe o resumo por e-mail. Pode trocar qualquer peça em até
-          30 dias.
+          Ao confirmar, o resumo fica salvo neste navegador. Pode trocar qualquer peça em
+          até 30 dias.
         </p>
       </aside>
     </form>

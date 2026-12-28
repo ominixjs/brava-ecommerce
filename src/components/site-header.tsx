@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { readCartId } from "@/lib/cart";
-import { getCartCount, getCategories } from "@/lib/data";
+import { getCategories } from "@/lib/data";
+import { CartCount } from "./cart-count";
 import { Logo } from "./logo";
 
-export async function SiteHeader() {
-  const [categories, cartId] = await Promise.all([getCategories(), readCartId()]);
-  const itemCount = await getCartCount(cartId);
+export function SiteHeader() {
+  const categories = getCategories();
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bone/95 backdrop-blur-sm">
@@ -41,9 +40,7 @@ export async function SiteHeader() {
           className="flex items-center gap-2 text-[0.8rem] uppercase tracking-[0.12em] text-ink transition-colors hover:text-clay"
         >
           Sacola
-          <span className="grid h-5 min-w-5 place-items-center rounded-full border border-line bg-shell px-1 text-[0.7rem] tabular-nums">
-            {itemCount}
-          </span>
+          <CartCount />
         </Link>
       </div>
 

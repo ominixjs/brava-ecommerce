@@ -2,39 +2,37 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { AddToCartForm } from "@/components/add-to-cart-form";
-import { Photo } from "@/components/photo";
+import { ProductGallery } from "@/components/product-gallery";
 import { ProductCard } from "@/components/product-card";
+import { products } from "@/lib/catalog";
 import { getCategories, getProductBySlug, getRelatedProducts } from "@/lib/data";
 import { formatInstallments, formatPrice } from "@/lib/format";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ foto?: string }>;
 };
+
+export function generateStaticParams() {
+  return products.map((product) => ({ slug: product.slug }));
+}
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const product = await getProductBySlug(slug);
+  const product = getProductBySlug(slug);
   if (!product) return { title: "Produto não encontrado" };
   return { title: product.name, description: product.summary };
 }
 
-export default async function ProductPage({ params, searchParams }: PageProps) {
-  const [{ slug }, { foto }] = await Promise.all([params, searchParams]);
-  const product = await getProductBySlug(slug);
+export default async function ProductPage({ params }: PageProps) {
+  const { slug } = await params;
+  const product = getProductBySlug(slug);
   if (!product) notFound();
 
-  const [categories, related] = await Promise.all([
-    getCategories(),
-    getRelatedProducts(product.categorySlug, product.id, 4),
-  ]);
+  const categories = getCategories();
+  const related = getRelatedProducts(product.categorySlug, product.id, 4);
 
   const category = categories.find((item) => item.slug === product.categorySlug);
   const gallery = [product.imageUrl, ...(product.gallery ?? [])];
-  const requested = Number(foto);
-  const activeIndex = Number.isInteger(requested) && requested > 0 && requested < gallery.length
-    ? requested
-    : 0;
 
   return (
     <div className="shell py-12">
@@ -51,33 +49,7 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
       </nav>
 
       <div className="mt-8 grid gap-10 md:grid-cols-2 md:gap-14">
-        <div>
-          <div className="card-media">
-            <Photo
-              src={gallery[activeIndex]}
-              alt={`${product.name} — foto ${activeIndex + 1}`}
-              className="h-full w-full object-cover"
-              eager
-            />
-          </div>
-
-          {gallery.length > 1 ? (
-            <div className="mt-4 grid grid-cols-4 gap-3">
-              {gallery.map((image, index) => (
-                <Link
-                  key={`${image}-${index}`}
-                  href={index === 0 ? `/produtos/${product.slug}` : `/produtos/${product.slug}?foto=${index}`}
-                  scroll={false}
-                  className={`card-media border ${
-                    index === activeIndex ? "border-ink" : "border-line hover:border-stone"
-                  }`}
-                >
-                  <Photo src={image} alt={`${product.name} — miniatura ${index + 1}`} className="h-full w-full object-cover" />
-                </Link>
-              ))}
-            </div>
-          ) : null}
-        </div>
+        <ProductGallery name={product.name} gallery={gallery} />
 
         <div>
           <p className="eyebrow">{category?.name}</p>

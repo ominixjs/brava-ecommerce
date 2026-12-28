@@ -1,82 +1,90 @@
 # Brava · e-commerce de cama, mesa, banho e decoração
 
-Loja virtual completa (catálogo, sacola, checkout e pedido) construída com **Next.js 16
-(App Router) + React 19 + PostgreSQL via Drizzle ORM + Tailwind CSS v4**.
+Loja virtual (catálogo, sacola, checkout e pedido) construída com **Next.js 16
+(App Router) + React 19 + Tailwind CSS v4**, publicada como **site estático no
+GitHub Pages, sem banco de dados e sem servidor**.
 
 O desenho segue o briefing: poucas cores (osso, areia, grafite e um único acento terracota),
 poucos botões, informação direta e tipografia serifada para títulos.
 
-## O que já está funcionando
+## O que está funcionando
 
 | Frente | Detalhe |
 | --- | --- |
 | Home | Hero editorial, 4 categorias, 8 produtos mais escolhidos, bloco de materiais |
-| Catálogo (`/produtos`) | Filtro por categoria, busca por texto e ordenação (relevância, preço, novidades) |
-| Produto (`/produtos/[slug]`) | Galeria clicável, cor, medida, quantidade, composição, cuidados e prazo |
-| Sacola (`/carrinho`) | Quantidade, remoção, subtotal, frete estimado e aviso de frete grátis |
-| Checkout (`/checkout`) | Dados, endereço, entrega (padrão/expressa), pagamento e observação |
-| Pedido (`/pedido/[code]`) | Confirmação com itens, endereço, frete e total |
-| Conteúdo | `/sobre` e `/ajuda` (frete, trocas, pagamento, cuidados) |
-| Newsletter | Formulário no rodapé gravando em `subscribers` |
-| Saúde | `GET /api/health` valida a conexão com o PostgreSQL |
+| Catálogo (`/produtos/`) | Filtro por categoria, busca por texto e ordenação (relevância, preço, novidades), no navegador |
+| Produto (`/produtos/[slug]/`) | Galeria clicável, cor, medida, quantidade, composição, cuidados e prazo |
+| Sacola (`/carrinho/`) | Quantidade, remoção, subtotal, frete estimado e aviso de frete grátis |
+| Checkout (`/checkout/`) | Dados, endereço, entrega (padrão/expressa), pagamento e observação |
+| Pedido (`/pedido/?code=BRV-XXXXXX`) | Confirmação com itens, endereço, frete e total |
+| Conteúdo | `/sobre/` e `/ajuda/` (frete, trocas, pagamento, cuidados) |
+| Newsletter | Formulário no rodapé |
 
 Regras de negócio: frete grátis acima de **R$ 299**, frete padrão **R$ 24,90**
 (5 a 9 dias úteis), expressa **R$ 39,90** (2 a 4 dias úteis), 10x sem juros, troca grátis
 em 30 dias.
 
+## Sem banco: onde ficam sacola, pedido e newsletter
+
+Como o GitHub Pages só serve arquivos estáticos, não há servidor nem banco:
+
+- **Catálogo** (4 categorias, 28 produtos) fica no código, em `src/lib/catalog.ts`.
+  Para mudar produto, preço ou foto, edite esse arquivo e faça push na `main`.
+- **Sacola** fica no `localStorage` do navegador do visitante (`brava_cart_v1`).
+- **Pedido** confirmado fica no `localStorage` do navegador onde a compra foi feita
+  (`brava_orders_v1`) e a confirmação abre em `/pedido/?code=BRV-XXXXXX`. O link só
+  mostra o pedido naquele mesmo navegador.
+- **Newsletter** guarda o e-mail só no navegador (`brava_newsletter_v1`).
+- **Não há pagamento real nem envio de e-mail**: o checkout registra o método escolhido
+  (Pix, cartão ou boleto) no pedido local. Para vender de verdade, será preciso ligar
+  um gateway de pagamento e um servidor/banco depois.
+
 ## Estrutura
 
 ```
 src/
-  app/            rotas, layout, server actions (actions.ts) e globals.css
-  components/     header, footer, logo, cards, formulários de sacola e checkout
-  db/             schema Drizzle, seed (seed.ts / seed-data.ts) e conexão
-  lib/            consultas (data.ts), sacola/cookies (cart.ts), preços (format.ts)
-public/images/    fotos editoriais (hero.jpg, editorial.jpg)
+  app/            rotas e globals.css (identidade visual)
+  components/     header, footer, logo, cards, galeria, sacola, checkout e pedido
+  lib/            catalog.ts (categorias e produtos), data.ts (consultas no catálogo),
+                  cart.ts (sacola local), orders.ts (pedido/newsletter locais),
+                  format.ts (preços e frete)
+.github/workflows/deploy.yml   build + deploy no GitHub Pages a cada push na main
 ```
-
-Tabelas: `categories`, `products`, `carts`, `cart_items`, `orders`, `order_items`,
-`subscribers`. A sacola é identificada por um cookie httpOnly (`brava_cart`) e persistida
-no banco — funciona sem login.
 
 ## Rodando localmente
 
 ```bash
 npm install
-cp .env.example .env            # DATABASE_URL=postgresql://...
-npx drizzle-kit push            # cria as tabelas
-npx tsx src/db/seed.ts          # cadastra 4 categorias e 28 produtos
-npm run dev
+npm run dev     # abre em http://localhost:3000/brava-ecommerce/
+npm run build   # gera o site estático em out/
 ```
 
-Scripts de validação: `npm run build`, `npm run typecheck`, `npm run lint`.
+O `basePath` é `/brava-ecommerce` (nome do repositório), por isso o endereço local
+também leva esse prefixo. Scripts de validação: `npm run build`, `npm run typecheck`,
+`npm run lint`.
 
-## Sobre a pasta do Google Drive
+## Fotos
 
-Não consegui acessar a pasta do Drive (não há credenciais/token neste ambiente), então
-criei uma marca provisória: o logotipo é o componente `src/components/logo.tsx` (wordmark
-BRAVA + marca de quatro quadrados com o quadrado terracota) e as fotos editoriais estão em
-`public/images/`.
+As fotos dos produtos são URLs de `images.pexels.com` definidas em `src/lib/catalog.ts`.
 
-Para usar os seus arquivos:
+**Foto provisória:** o ZIP original não trazia `public/images/hero.jpg` nem
+`editorial.jpg`. A home e a página Sobre usam, por enquanto, as imagens editoriais
+do Pexels que já estavam referenciadas no projeto (`heroImage` e `editorialImage` em
+`src/lib/catalog.ts`), mantendo o mesmo layout. Para trocar pelas fotos definitivas,
+basta mudar essas duas constantes (ou apontar para arquivos em `public/images/`).
 
-1. Baixe logo e ícones do Drive e coloque em `public/brand/` (ex.: `public/brand/logo.svg`).
-2. Em `src/components/logo.tsx`, troque o conteúdo do JSX por
-   `<img src="/brand/logo.svg" alt="Brava" />` (ou importe como `next/image`).
-3. As fotos dos produtos são URLs de `images.pexels.com` gravadas em `products.image_url` e
-   `products.gallery` — troque pelas suas fotos com um `UPDATE` no banco, sem mexer no código.
+A marca é o componente `src/components/logo.tsx` (wordmark BRAVA + marca de quatro
+quadrados com o quadrado terracota).
 
 ## Deploy
 
-O app já está no ar neste ambiente (build de produção + `/api/health` validado). Para um
-deploy próprio:
+URL esperada: **https://ominixjs.github.io/brava-ecommerce/**
 
-1. Suba o repositório para o GitHub.
-2. Crie um banco PostgreSQL gerenciado (Neon, Supabase, Railway, RDS...).
-3. Na Vercel, importe o repositório e configure a variável `DATABASE_URL`.
-4. Rode `npx drizzle-kit push` apontando para o banco de produção e, se quiser os mesmos
-   produtos de demonstração, `npx tsx src/db/seed.ts` com `DATABASE_URL` de produção.
+Toda alteração com push na branch `main` faz deploy automaticamente pelo GitHub
+Actions (`.github/workflows/deploy.yml`): `npm ci`, `npm run build`, upload da pasta
+`out/` e publicação no GitHub Pages.
 
-Nenhuma chave de API é necessária: não há gateway de pagamento integrado — o checkout
-registra o pedido e o método escolhido (Pix, cartão ou boleto) em `orders.payment_method`,
-pronto para ligar a um PSP depois.
+Pré-requisitos no GitHub (uma vez só):
+
+1. Repositório público `brava-ecommerce` na conta `ominixjs`, com este código na `main`.
+2. Em **Settings → Pages**, fonte **GitHub Actions**.

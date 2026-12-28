@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Photo } from "@/components/photo";
 import { ProductCard } from "@/components/product-card";
+import { editorialImage, heroImage } from "@/lib/catalog";
 import { getCategories, getFeaturedProducts } from "@/lib/data";
 
 const highlights = [
@@ -18,8 +19,9 @@ const highlights = [
   },
 ];
 
-export default async function HomePage() {
-  const [categories, featured] = await Promise.all([getCategories(), getFeaturedProducts(8)]);
+export default function HomePage() {
+  const categories = getCategories();
+  const featured = getFeaturedProducts(8);
 
   return (
     <div>
@@ -47,7 +49,7 @@ export default async function HomePage() {
 
         <div className="card-media md:aspect-[4/5]">
           <Photo
-            src="/images/hero.jpg"
+            src={heroImage}
             alt="Cama feita com jogo de lençol de linho cru e manta cor de areia"
             className="h-full w-full object-cover"
             eager
@@ -92,7 +94,7 @@ export default async function HomePage() {
       <section className="shell grid items-center gap-10 border-t border-line py-14 md:grid-cols-2 md:gap-16">
         <div className="card-media md:aspect-[4/5]">
           <Photo
-            src="/images/editorial.jpg"
+            src={editorialImage}
             alt="Pilha de tecidos de linho dobrados em tons neutros"
             className="h-full w-full object-cover"
           />

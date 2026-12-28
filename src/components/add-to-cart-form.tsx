@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
-import { addToCartAction, type CartActionState } from "@/app/actions";
-import type { ColorOption } from "@/db/schema";
+import { useState, type FormEvent } from "react";
+import { addToCart } from "@/lib/cart";
+import type { ColorOption } from "@/lib/catalog";
 
 type AddToCartProduct = {
   id: number;
@@ -13,20 +13,18 @@ type AddToCartProduct = {
 };
 
 export function AddToCartForm({ product }: { product: AddToCartProduct }) {
-  const [state, formAction, pending] = useActionState<CartActionState, FormData>(
-    addToCartAction,
-    null,
-  );
+  const [state, setState] = useState<{ ok: boolean; message: string } | null>(null);
   const [color, setColor] = useState<string | null>(product.colors[0]?.name ?? null);
   const [size, setSize] = useState<string | null>(product.sizes[0] ?? null);
   const [quantity, setQuantity] = useState(1);
 
+  const onSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    setState(addToCart(product.id, color, size, quantity));
+  };
+
   return (
-    <form action={formAction} className="space-y-8">
-      <input type="hidden" name="productId" value={product.id} />
-      <input type="hidden" name="color" value={color ?? ""} />
-      <input type="hidden" name="size" value={size ?? ""} />
-      <input type="hidden" name="quantity" value={quantity} />
+    <form onSubmit={onSubmit} className="space-y-8">
 
       {product.colors.length > 0 ? (
         <fieldset>
@@ -102,9 +100,9 @@ export function AddToCartForm({ product }: { product: AddToCartProduct }) {
         <button
           type="submit"
           className="btn btn-primary h-12 flex-1"
-          disabled={pending || product.stock <= 0}
+          disabled={product.stock <= 0}
         >
-          {pending ? "Adicionando" : product.stock > 0 ? "Adicionar à sacola" : "Sem estoque"}
+          {product.stock > 0 ? "Adicionar à sacola" : "Sem estoque"}
         </button>
       </div>
 

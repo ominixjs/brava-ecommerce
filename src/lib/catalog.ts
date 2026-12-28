@@ -1,4 +1,4 @@
-import type { ColorOption } from "./schema";
+export type ColorOption = { name: string; hex: string };
 
 const photo = (id: number) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200`;
@@ -614,3 +614,21 @@ export const productSeed: ProductSeed[] = [
     sortOrder: 6,
   },
 ];
+
+// Catálogo estático (sem banco): os dados acima são a fonte única da loja.
+export type Category = (typeof categorySeed)[number];
+
+export type Product = ProductSeed & {
+  id: number;
+  compareAtCents: number | null;
+};
+
+export const categories: Category[] = [...categorySeed].sort(
+  (a, b) => a.sortOrder - b.sortOrder,
+);
+
+export const products: Product[] = productSeed.map((product, index) => ({
+  ...product,
+  id: index + 1,
+  compareAtCents: product.compareAtCents ?? null,
+}));

@@ -1,16 +1,19 @@
 "use client";
 
-import { useActionState } from "react";
-import { subscribeAction, type NewsletterState } from "@/app/actions";
+import { useState, type FormEvent } from "react";
+import { subscribeNewsletter } from "@/lib/orders";
 
 export function NewsletterForm() {
-  const [state, formAction, pending] = useActionState<NewsletterState, FormData>(
-    subscribeAction,
-    null,
-  );
+  const [state, setState] = useState<{ ok: boolean; message: string } | null>(null);
+
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const email = String(new FormData(event.currentTarget).get("email") ?? "").trim();
+    setState(subscribeNewsletter(email));
+  };
 
   return (
-    <form action={formAction} className="mt-8 max-w-sm">
+    <form onSubmit={onSubmit} className="mt-8 max-w-sm">
       <label className="field-label" htmlFor="newsletter-email">
         Novidades
       </label>
@@ -23,8 +26,8 @@ export function NewsletterForm() {
           className="field"
           required
         />
-        <button type="submit" className="btn btn-quiet shrink-0 px-5" disabled={pending}>
-          {pending ? "Enviando" : "Assinar"}
+        <button type="submit" className="btn btn-quiet shrink-0 px-5">
+          Assinar
         </button>
       </div>
       {state ? (

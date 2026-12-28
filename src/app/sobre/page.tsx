@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Photo } from "@/components/photo";
+import { editorialImage } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "Sobre",
@@ -50,7 +51,7 @@ export default function AboutPage() {
 
         <div className="card-media md:aspect-[4/5]">
           <Photo
-            src="/images/editorial.jpg"
+            src={editorialImage}
             alt="Tecidos dobrados em tons neutros"
             className="h-full w-full object-cover"
             eager

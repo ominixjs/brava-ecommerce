@@ -1,13 +1,10 @@
+"use client";
+
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import type { Metadata } from "next";
-import { eq } from "drizzle-orm";
-import { db } from "@/db";
-import { orderItems, orders } from "@/db/schema";
+import { useMemo, useSyncExternalStore } from "react";
 import { Photo } from "@/components/photo";
 import { formatPrice } from "@/lib/format";
-
-export const metadata: Metadata = { title: "Pedido confirmado" };
+import { getOrder, type StoredOrder } from "@/lib/orders";
 
 const shippingLabels: Record<string, string> = {
   standard: "Entrega padrão · 5 a 9 dias úteis",
@@ -20,27 +17,63 @@ const paymentLabels: Record<string, string> = {
   boleto: "Boleto bancário",
 };
 
-export default async function OrderPage({ params }: { params: Promise<{ code: string }> }) {
-  const { code } = await params;
-  const [order] = await db.select().from(orders).where(eq(orders.code, code)).limit(1);
-  if (!order) notFound();
+export function OrderView() {
+  const search = useSyncExternalStore(
+    () => () => {},
+    () => window.location.search,
+    () => null,
+  );
+  const order = useMemo<StoredOrder | null | undefined>(() => {
+    if (search === null) return undefined;
+    const code = new URLSearchParams(search).get("code") ?? "";
+    return getOrder(code);
+  }, [search]);
 
-  const items = await db.select().from(orderItems).where(eq(orderItems.orderId, order.id));
+  if (order === undefined) {
+    return (
+      <div className="shell py-12">
+        <p className="eyebrow">Pedido</p>
+        <h1 className="mt-4 text-[clamp(1.9rem,4vw,2.6rem)]">Pedido confirmado</h1>
+      </div>
+    );
+  }
+
+  if (!order) {
+    return (
+      <div className="shell py-24 text-center">
+        <p className="eyebrow">Erro 404</p>
+        <h1 className="mt-4 text-[clamp(1.9rem,4vw,2.6rem)]">Não encontramos esta página.</h1>
+        <p className="mt-3 text-stone">
+          O pedido fica salvo no navegador onde a compra foi feita.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link href="/produtos" className="btn btn-primary">
+            Ver produtos
+          </Link>
+          <Link href="/" className="btn btn-outline">
+            Voltar ao início
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  const items = order.items;
 
   return (
     <div className="shell py-12">
       <p className="eyebrow">Pedido {order.code}</p>
       <h1 className="mt-4 text-[clamp(1.9rem,4vw,2.6rem)]">Pedido confirmado</h1>
       <p className="mt-3 max-w-xl text-stone">
-        Enviamos o resumo para {order.email}. Você pode acompanhar tudo por este link, ele
-        fica salvo.
+        O resumo ficou salvo neste navegador, para {order.email}. Guarde o código do
+        pedido: {order.code}.
       </p>
 
       <div className="mt-10 grid gap-12 lg:grid-cols-[1.6fr_1fr] lg:gap-16">
         <div>
           <ul className="divide-y divide-line border-y border-line">
             {items.map((item) => (
-              <li key={item.id} className="flex items-center gap-5 py-5">
+              <li key={`${item.slug}-${item.color ?? ""}-${item.size ?? ""}`} className="flex items-center gap-5 py-5">
                 <Link href={`/produtos/${item.slug}`} className="w-20 shrink-0">
                   <div className="card-media">
                     <Photo src={item.imageUrl} alt={item.name} className="h-full w-full object-cover" />

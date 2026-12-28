@@ -1,23 +1,20 @@
-import { and, asc, desc, eq, ilike, inArray, or, sql, type SQL } from "drizzle-orm";
-import { db } from "@/db";
-import { cartItems, categories, products, type Product } from "@/db/schema";
+import { categories, products, type Category, type Product } from "./catalog";
 
-export async function getCategories() {
-  return db.select().from(categories).orderBy(asc(categories.sortOrder));
+export type { Category, Product };
+
+export function getCategories(): Category[] {
+  return categories;
 }
 
-export async function getCategoryBySlug(slug: string) {
-  const [row] = await db.select().from(categories).where(eq(categories.slug, slug)).limit(1);
-  return row ?? null;
+export function getCategoryBySlug(slug: string): Category | null {
+  return categories.find((category) => category.slug === slug) ?? null;
 }
 
-export async function getFeaturedProducts(limit = 8): Promise<Product[]> {
-  return db
-    .select()
-    .from(products)
-    .where(eq(products.featured, true))
-    .orderBy(asc(products.sortOrder))
-    .limit(limit);
+export function getFeaturedProducts(limit = 8): Product[] {
+  return products
+    .filter((product) => product.featured)
+    .sort((a, b) => a.sortOrder - b.sortOrder)
+    .slice(0, limit);
 }
 
 export type ListProductsParams = {
@@ -26,93 +23,47 @@ export type ListProductsParams = {
   sort?: string;
 };
 
-export async function listProducts({ category, q, sort }: ListProductsParams = {}): Promise<Product[]> {
-  const filters: SQL[] = [];
+const normalize = (value: string) =>
+  value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
 
-  if (category) {
-    filters.push(eq(products.categorySlug, category));
-  }
-
-  const term = q?.trim();
-  if (term) {
-    const like = `%${term}%`;
-    const search = or(
-      ilike(products.name, like),
-      ilike(products.summary, like),
-      ilike(products.material, like),
+export function listProducts({ category, q, sort }: ListProductsParams = {}): Product[] {
+  const term = q?.trim() ? normalize(q.trim()) : "";
+  const filtered = products.filter((product) => {
+    if (category && product.categorySlug !== category) return false;
+    if (!term) return true;
+    return [product.name, product.summary, product.material].some((field) =>
+      normalize(field).includes(term),
     );
-    if (search) filters.push(search);
-  }
+  });
 
-  const orderBy =
-    sort === "menor-preco"
-      ? [asc(products.priceCents)]
-      : sort === "maior-preco"
-        ? [desc(products.priceCents)]
-        : sort === "novidades"
-          ? [desc(products.createdAt)]
-          : [asc(products.sortOrder)];
-
-  return db
-    .select()
-    .from(products)
-    .where(filters.length ? and(...filters) : undefined)
-    .orderBy(...orderBy);
+  const sorted = [...filtered];
+  if (sort === "menor-preco") sorted.sort((a, b) => a.priceCents - b.priceCents);
+  else if (sort === "maior-preco") sorted.sort((a, b) => b.priceCents - a.priceCents);
+  // "Novidades": no banco era createdAt desc (ordem de cadastro invertida);
+  // no catálogo estático, o cadastro segue o sortOrder.
+  else if (sort === "novidades") sorted.sort((a, b) => b.sortOrder - a.sortOrder);
+  else sorted.sort((a, b) => a.sortOrder - b.sortOrder);
+  return sorted;
 }
 
-export async function getProductBySlug(slug: string): Promise<Product | null> {
-  const [row] = await db.select().from(products).where(eq(products.slug, slug)).limit(1);
-  return row ?? null;
+export function getProductBySlug(slug: string): Product | null {
+  return products.find((product) => product.slug === slug) ?? null;
 }
 
-export async function getRelatedProducts(
+export function getProductById(id: number): Product | null {
+  return products.find((product) => product.id === id) ?? null;
+}
+
+export function getRelatedProducts(
   categorySlug: string,
   excludeId: number,
   limit = 4,
-): Promise<Product[]> {
-  const rows = await db
-    .select()
-    .from(products)
-    .where(eq(products.categorySlug, categorySlug))
-    .orderBy(asc(products.sortOrder))
-    .limit(limit + 1);
-  return rows.filter((row) => row.id !== excludeId).slice(0, limit);
-}
-
-export async function getProductsByIds(ids: number[]): Promise<Product[]> {
-  if (!ids.length) return [];
-  return db.select().from(products).where(inArray(products.id, ids));
-}
-
-export async function countProductsByCategory(): Promise<Record<string, number>> {
-  const rows = await db
-    .select({ slug: products.categorySlug, total: sql<number>`count(*)::int` })
-    .from(products)
-    .groupBy(products.categorySlug);
-  return Object.fromEntries(rows.map((row) => [row.slug, row.total]));
-}
-
-export async function getCartLines(cartId: string | null) {
-  if (!cartId) return [];
-  return db
-    .select({
-      id: cartItems.id,
-      quantity: cartItems.quantity,
-      color: cartItems.color,
-      size: cartItems.size,
-      product: products,
-    })
-    .from(cartItems)
-    .innerJoin(products, eq(cartItems.productId, products.id))
-    .where(eq(cartItems.cartId, cartId))
-    .orderBy(asc(cartItems.createdAt));
-}
-
-export async function getCartCount(cartId: string | null): Promise<number> {
-  if (!cartId) return 0;
-  const [row] = await db
-    .select({ total: sql<number>`coalesce(sum(${cartItems.quantity}), 0)::int` })
-    .from(cartItems)
-    .where(eq(cartItems.cartId, cartId));
-  return row?.total ?? 0;
+): Product[] {
+  return products
+    .filter((product) => product.categorySlug === categorySlug && product.id !== excludeId)
+    .sort((a, b) => a.sortOrder - b.sortOrder)
+    .slice(0, limit);
 }
