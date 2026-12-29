@@ -100,14 +100,14 @@ export default function HomePage() {
           />
         </div>
         <div>
-          <p className="eyebrow">Nossa decisão de compra</p>
-          <h2 className="mt-4 text-[clamp(1.8rem,4vw,2.4rem)] leading-[1.1]">
-            Poucos modelos, testados de verdade.
+          <h2 className="text-[clamp(1.8rem,4vw,2.4rem)] leading-[1.1]">
+            Qualidade em Cada Detalhe, Escolhas que Encantam
           </h2>
           <p className="mt-5 text-stone">
-            Cada peça entra na loja depois de 20 lavagens e alguns meses de uso na casa de
-            quem trabalha aqui. O que perde cor, encolhe ou desfia não entra — nem com
-            bom preço.
+            Cada produto é escolhido cuidadosamente, priorizando qualidade, acabamento,
+            tecidos, estampas e detalhes que fazem a diferença. Nosso catálogo reúne
+            peças que combinam beleza, conforto e sofisticação, sempre com preços
+            acessíveis para proporcionar a você excelentes escolhas.
           </p>
           <dl className="mt-8 divide-y divide-line border-y border-line">
             {highlights.map((item) => (
